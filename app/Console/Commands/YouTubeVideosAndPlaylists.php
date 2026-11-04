@@ -95,7 +95,17 @@ class YouTubeVideosAndPlaylists extends AbstractYoutubeCommand
                 ->whereIn('youtube_id', $chunkOfSourceIds)
                 ->get()
                 ->keyBy('youtube_id');
+            $videos = Video::withoutGlobalScopes()
+                ->withTrashed()
+                ->whereIn('youtube_id', $chunkOfSourceIds)
+                ->get()
+                ->keyBy('youtube_id');
             foreach ($sourceVideos as $source) {
+                $progress?->advance();
+                $video = $videos->get($source['id']);
+                if (!$video) {
+                    continue;
+                }
                 $progress?->advance();
                 $video = $videos->get($source['id']);
                 if (!$video) {
@@ -104,9 +114,10 @@ class YouTubeVideosAndPlaylists extends AbstractYoutubeCommand
                 if ($source['status']['privacyStatus'] !== 'public') {
                     // Remove private and unlisted videos
                     if (!$video->trashed()) {
-                        $video->delete();
+                    $video->delete();
                     }
                     continue;
+                } elseif ($video->trashed()) {
                 } elseif ($video->trashed()) {
                     $video->restore();
                 }
@@ -122,7 +133,13 @@ class YouTubeVideosAndPlaylists extends AbstractYoutubeCommand
                     'thumbnail_width' => $thumbnail['width'],
                     // The api returns the caption status as the string 'true' or 'false'
                     'is_captioned' => filter_var($source['contentDetails']['caption'], FILTER_VALIDATE_BOOLEAN),
+                    // The api returns the caption status as the string 'true' or 'false'
+                    'is_captioned' => filter_var($source['contentDetails']['caption'], FILTER_VALIDATE_BOOLEAN),
                     'privacy' => $source['status']['privacyStatus'],
+                ]);
+                if ($video->isDirty()) {
+                    $video->save();
+                }
                 ]);
                 if ($video->isDirty()) {
                     $video->save();
