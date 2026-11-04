@@ -114,7 +114,7 @@ class YouTubeVideosAndPlaylists extends AbstractYoutubeCommand
                 if ($source['status']['privacyStatus'] !== 'public') {
                     // Remove private and unlisted videos
                     if (!$video->trashed()) {
-                    $video->delete();
+                        $video->delete();
                     }
                     continue;
                 } elseif ($video->trashed()) {
