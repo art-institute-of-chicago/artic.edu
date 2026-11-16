@@ -18,6 +18,8 @@ class SanitizeQueryParameters
         'q',
         'page',
         'nocache',
+        'print',
+
         // Marketing parameters
         'utm',
         'utm_id',
