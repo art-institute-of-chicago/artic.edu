@@ -36,6 +36,8 @@ class LandingPage extends AbstractModel implements Sortable
 
     public const DEFAULT_TYPE = 'Default';
 
+    public const TIPSY = 'Tipsy';
+
     public const TYPES = [
         0 => 'RLC',
         1 => 'Home',
@@ -54,6 +56,7 @@ class LandingPage extends AbstractModel implements Sortable
        14 => 'Research Center',
        15 => 'Educator Resources',
        16 => 'Videos',
+       17 => 'Tipsy',
        99 => 'Default',
     ];
 
