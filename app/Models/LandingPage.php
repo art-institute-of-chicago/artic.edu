@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Kalnoy\Nestedset\NodeTrait;
 
 class LandingPage extends AbstractModel implements Sortable
@@ -288,6 +289,62 @@ class LandingPage extends AbstractModel implements Sortable
         }
 
         return $query->where('type_id', collect(LandingPage::TYPES)->search($type) ?? 99);
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: the configured Tipsy page, in its configured window.
+     */
+    public static function tipsyExhibition(string $placement): ?self
+    {
+        if (self::tipsyExhibitionWindow() !== $placement) {
+            return null;
+        }
+
+        $id = config('aic.tipsy_exhibition.id');
+
+        if (blank($id)) {
+            return null;
+        }
+
+        $page = static::query()
+            ->published()
+            ->type(self::TIPSY)
+            ->find($id);
+
+        // Its slug is what the listing links to, so a page without one is unusable
+        return filled($page?->getSlug()) ? $page : null;
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: 'current', 'upcoming', or null when it is not standing in.
+     */
+    public static function tipsyExhibitionWindow(): ?string
+    {
+        if (!config('aic.tipsy_exhibition.enabled', false)) {
+            return null;
+        }
+
+        $start = config('aic.tipsy_exhibition.start');
+        $end = config('aic.tipsy_exhibition.end');
+
+        if (blank($start) || blank($end)) {
+            return null;
+        }
+
+        try {
+            $start = Carbon::parse($start);
+            $end = Carbon::parse($end);
+        } catch (\Exception) {
+            return null;
+        }
+
+        $now = Carbon::now();
+
+        if ($now->lt($start->startOfDay())) {
+            return 'upcoming';
+        }
+
+        return $now->lte($end->endOfDay()) ? 'current' : null;
     }
 
     public function artworks()
