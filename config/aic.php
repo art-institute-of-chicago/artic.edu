@@ -22,6 +22,8 @@ return [
     'osci_s3_endpoint' => env('OSCI_S3_ENDPOINT'),
     'osci_s3_regiont' => env('OSCI_S3_REGION'),
 
+    'osci_more_s3_endpoint' => env('OSCI_MORE_S3_ENDPOINT'),
+
     'disable_extra_scripts' => (bool) env('DISABLE_EXTRA_SCRIPTS', false),
 
     'hide_objects_from_tours' => env('HIDE_OBJECTS_FROM_TOURS'),
