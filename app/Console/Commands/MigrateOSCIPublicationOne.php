@@ -64,10 +64,12 @@ class MigrateOSCIPublicationOne extends Command
 
             case "image":
                 $imageUrl = $imageData["static_url"];
+                $imageUrl = Str::replace('https://publications.artic.edu/', config('aic.osci_more_s3_endpoint'), $imageUrl);
                 break;
 
             case "svg":
                 $imageUrl = $imageData["svg_path"];
+                $imageUrl = Str::replace('https://publications.artic.edu/', config('aic.osci_more_s3_endpoint'), $imageUrl);
                 break;
 
             default:
