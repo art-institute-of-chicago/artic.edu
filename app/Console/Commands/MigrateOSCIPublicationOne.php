@@ -64,12 +64,12 @@ class MigrateOSCIPublicationOne extends Command
 
             case "image":
                 $imageUrl = $imageData["static_url"];
-                $imageUrl = Str::replace('https://publications.artic.edu/', config('aic.osci_more_s3_endpoint'), $imageUrl);
+                $imageUrl = Str::replace('https://publications.artic.edu/' . $this->getPubImageAlias($this->argument('id')) . '/', config('aic.osci_more_s3_endpoint'), $imageUrl);
                 break;
 
             case "svg":
                 $imageUrl = $imageData["svg_path"];
-                $imageUrl = Str::replace('https://publications.artic.edu/', config('aic.osci_more_s3_endpoint'), $imageUrl);
+                $imageUrl = Str::replace('https://publications.artic.edu/' . $this->getPubImageAlias($this->argument('id')) . '/', config('aic.osci_more_s3_endpoint'), $imageUrl);
                 break;
 
             default:
@@ -142,6 +142,15 @@ class MigrateOSCIPublicationOne extends Command
         $media->save();
 
         return $media;
+    }
+
+    private function getPubImageAlias(string $pubId): string
+    {
+        return match ($pubId) {
+            'whistler_linkedvisions' => 'whistler',
+            'romanart' => 'roman',
+            default => $pubId,
+        };
     }
 
     private function configureImageFigure($block, $data, $layers)
