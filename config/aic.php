@@ -48,6 +48,15 @@ return [
     'disable_captcha' => (bool) env('DISABLE_CAPTCHA', false),
     'show_default_related_items' => (bool) env('SHOW_DEFAULT_RELATED_ITEMS', true),
 
+    // TEMP_TIPSY_EXHIBITION: teardown = set TIPSY_EXHIBITION=false, then delete everything
+    // matching `rg TEMP_TIPSY_EXHIBITION`. Keep the Tipsy page type and template.
+    'tipsy_exhibition' => [
+        'enabled' => (bool) env('TIPSY_EXHIBITION', false),
+        'id' => env('TIPSY_EXHIBITION_ID'),
+        'start' => env('TIPSY_EXHIBITION_START'),
+        'end' => env('TIPSY_EXHIBITION_END'),
+    ],
+
     // Branding
     'branding' => [
         'colors' => [
