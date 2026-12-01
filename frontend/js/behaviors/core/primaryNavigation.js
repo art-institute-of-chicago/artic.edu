@@ -27,19 +27,25 @@ export default function(container) {
     const menuItems = menuBar.querySelectorAll(menuItemQuery)
     const exhibitionsDetailsContainer = container.querySelector(exhibitionsDetailsContainerQuery)
     const featuredExhibitionTemplate = container.querySelector(featuredExhibitionTemplateQuery)
+    // TEMP_TIPSY_EXHIBITION: the marker means the template is already filled server-side
+    const hasServerFeaturedExhibition = !!featuredExhibitionTemplate && 'tipsyExhibition' in featuredExhibitionTemplate.dataset
 
     function _init() {
-        const featuredExhibitionData = new URL(
-            `${exhibitionApiPath}?${featuredExhibitionApiQuery.toString()}`,
-            container.dataset.apiUrl
-        )
-        fetch(featuredExhibitionData, {
-          headers: {
-            'Cache-Control': 'max-age=86400' // 86400 = 24 hours
-          }
-        })
-            .then(response => response.json())
-            .then(exhibitionHandler)
+        if (hasServerFeaturedExhibition) {
+            swapFeaturedExhibition(featuredExhibitionTemplate.content.cloneNode(true))
+        } else if (featuredExhibitionTemplate) {
+            const featuredExhibitionData = new URL(
+                `${exhibitionApiPath}?${featuredExhibitionApiQuery.toString()}`,
+                container.dataset.apiUrl
+            )
+            fetch(featuredExhibitionData, {
+              headers: {
+                'Cache-Control': 'max-age=86400' // 86400 = 24 hours
+              }
+            })
+                .then(response => response.json())
+                .then(exhibitionHandler)
+        }
         menuItems.forEach(function(menuItem) {
             expandEventTypes.forEach(function(eventType) {
                 menuItem.addEventListener(eventType, expandHandler)
@@ -64,12 +70,25 @@ export default function(container) {
 
     function exhibitionHandler(json) {
         let data = json['data'][0]
+
+        if (!data) {
+            return
+        }
+
         let image = `${data.image_url}&${featuredExhibitionImageDimensions.toString()}`
 
         const template = featuredExhibitionTemplate.content.cloneNode(true)
         template.querySelector('a').setAttribute('href', data.web_url)
         template.querySelector('img').setAttribute('src', image)
         template.querySelector('.title').textContent = data.title
+
+        swapFeaturedExhibition(template)
+    }
+
+    function swapFeaturedExhibition(template) {
+        if (!exhibitionsDetailsContainer) {
+            return
+        }
 
         exhibitionsDetailsContainer.querySelector('a').remove()
         exhibitionsDetailsContainer.prepend(template)
