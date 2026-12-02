@@ -57,4 +57,25 @@
             withoutSeparator='true'
         />
     </x-twill::formFieldset>
+
+    <x-twill::formFieldset title="FAQs" id="faq">
+        <x-twill::input
+            name='labels.tipsy_faqs_label'
+            label='More FAQs Label'
+        />
+
+        <x-twill::input
+            name='labels.tipsy_faqs_link'
+            label='More FAQs Link'
+        />
+
+        <x-twill::input
+            name='labels.tipsy_faq_more_link'
+            label="More FAQs and guidelines link"
+        />
+
+        <x-twill::repeater
+            type="faqs"
+        />
+    </x-twill::formFieldset>
 @stop
