@@ -316,25 +316,36 @@ class LandingPage extends AbstractModel implements Sortable
     }
 
     /**
-     * TEMP_TIPSY_EXHIBITION: 'current', 'upcoming', or null when it is not standing in.
+     * TEMP_TIPSY_EXHIBITION: the configured run dates, shown as the listing's dates.
      */
-    public static function tipsyExhibitionWindow(): ?string
+    public static function tipsyExhibitionDates(): array
     {
         if (!config('aic.tipsy_exhibition.enabled', false)) {
-            return null;
+            return [null, null];
         }
 
         $start = config('aic.tipsy_exhibition.start');
         $end = config('aic.tipsy_exhibition.end');
 
         if (blank($start) || blank($end)) {
-            return null;
+            return [null, null];
         }
 
         try {
-            $start = Carbon::parse($start);
-            $end = Carbon::parse($end);
+            return [Carbon::parse($start), Carbon::parse($end)];
         } catch (\Exception) {
+            return [null, null];
+        }
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: 'current', 'upcoming', or null when it is not standing in.
+     */
+    public static function tipsyExhibitionWindow(): ?string
+    {
+        [$start, $end] = self::tipsyExhibitionDates();
+
+        if (!$start || !$end) {
             return null;
         }
 
