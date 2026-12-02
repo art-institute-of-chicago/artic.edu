@@ -1,6 +1,7 @@
 @php
     // TEMP_TIPSY_EXHIBITION: every `$isTipsy` check below belongs to this feature
     $isTipsy = $item instanceof \App\Models\LandingPage;
+    [$tipsyStart, $tipsyEnd] = $isTipsy ? \App\Models\LandingPage::tipsyExhibitionDates() : [null, null];
     if (isset($variation) and ((strrpos($variation, '--hero') > 0) or (strrpos($variation, '--feature') > 0))) {
         $hoverBar = '';
     } else {
@@ -8,7 +9,7 @@
     }
 @endphp
 <{{ $tag ?? 'li' }} class="m-listing m-listing--w-meta-bottom{{ $hoverBar }}{{ (isset($variation)) ? ' '.$variation : '' }}{{ $item->isClosingSoon ? " m-listing--limited" : "" }}{{ $item->isNowOpen ? " m-listing--new" : "" }}{{ $item->exclusive ? " m-listing--membership" : "" }}"{!! (isset($variation) and strrpos($variation, "--hero") > -1 and !$item->videoFront) ? ' data-behavior="blurMyBackground"' : '' !!}">
-    <a href="{{ $isTipsy ? route('pages.slug', ['slug' => $item->getSlug()]) : route('exhibitions.show', $item) }}" class="m-listing__link"{!! (isset($gtmAttributes)) ? ' '.$gtmAttributes.'' : '' !!}>
+    <a href="{{ $isTipsy ? $item->getUrl() : route('exhibitions.show', $item) }}" class="m-listing__link"{!! (isset($gtmAttributes)) ? ' '.$gtmAttributes.'' : '' !!}>
         @if (!isset($hideImage) || (isset($hideImage) && !($hideImage)))
             <span class="m-listing__img{{ (isset($imgVariation)) ? ' '.$imgVariation : '' }}{{ ($item->videoFront) ? ' m-listing__img--video' : '' }}"{{ (isset($variation) and strrpos($variation, "--hero") > -1 and !$item->videoFront) ? ' data-blur-img' : '' }}>
                 @if (isset($image) || $item->imageFront('hero'))
@@ -117,7 +118,12 @@
                 @endcomponent
                 <br>
             @endif
-            @if (!$isTipsy && !$item->isOngoing)
+            @if ($isTipsy && $tipsyStart && $tipsyEnd)
+                @component('components.organisms._o-public-dates')
+                    @slot('dateStart', $tipsyStart)
+                    @slot('dateEnd', $tipsyEnd)
+                @endcomponent
+            @elseif (!$isTipsy && !$item->isOngoing)
                 @component('components.organisms._o-public-dates')
                     @slot('date', $item->present()->date)
                     @slot('dateStart', $item->present()->startAt)
