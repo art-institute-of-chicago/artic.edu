@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'version' => trim(file_get_contents(__DIR__ . '/../VERSION')),
+
     'prince_command' => env('PRINCE_COMMAND', '/usr/bin/prince'),
     'protocol' => env('APP_PROTOCOL', 'https'),
     'iiif_s3_endpoint' => env('IIIF_S3_ENDPOINT'),

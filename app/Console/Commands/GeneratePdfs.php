@@ -113,6 +113,8 @@ class GeneratePdfs extends Command
             'connect_timeout' => 30,
             'timeout' => 30,
             'verify' => false,
+        ])->withHeaders([
+            'AIC-User-Agent' => config('app.name') . ' My Musuem Tour PDFs/ ' . config('aic.version'),
         ])->retry(3, 0, function (Exception $exception) {
             return $exception instanceof ConnectionException;
         });
