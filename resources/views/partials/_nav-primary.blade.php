@@ -2,7 +2,7 @@
   // TEMP_TIPSY_EXHIBITION: fills the featured template while the page is current
   $featuredExhibition = \App\Models\LandingPage::tipsyExhibition('current');
   $featuredHero = $featuredExhibition?->imageFront('hero');
-  $featuredUrl = $featuredExhibition ? route('pages.slug', ['slug' => $featuredExhibition->getSlug()]) : null;
+  $featuredUrl = $featuredExhibition?->url;
 @endphp
 <nav
   class="g-header__nav-primary__container"
