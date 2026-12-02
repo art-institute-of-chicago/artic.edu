@@ -404,6 +404,13 @@ class LandingPagesController extends FrontController
                 ];
                 break;
 
+            case $types->search('Tipsy'):
+                $viewData = [
+                    'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
+                        ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
+                ];
+                break;
+
             case $types->search('Videos'):
                 $viewData = [
                     'contrastHeader' => true,
