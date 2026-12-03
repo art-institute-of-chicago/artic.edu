@@ -33,6 +33,8 @@ class UpdateLandingPage
             if ($landingPageModel) {
                 $this->urls = [
                     '/' . $landingPageModel->slug,
+                    route('exhibitions'),
+                    route('exhibitions.upcoming')
                 ];
             }
         }
