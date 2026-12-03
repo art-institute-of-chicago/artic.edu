@@ -8,6 +8,8 @@ use Exception;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
@@ -125,6 +127,7 @@ class GeneratePdfs extends Command
             ]);
         }
         $html = $client->get($fullUrl, ['print' => true])->body();
+        $html = $this->inlineImages($client, $html, $baseUrl);
         $fileName = self::fileName($model);
         $messages = array();
         if ($this->prince->convertStringToFile($html, self::localPath($fileName), $messages)) {
@@ -150,6 +153,54 @@ class GeneratePdfs extends Command
         $message = "Generated PDF: $class $model->id";
         Log::channel('sentry_logs')->info("$command: $message");
         $this->info($message);
+    }
+
+    /**
+     * Prince fetches images on its own and can't send custom HTTP headers, so
+     * fetch same-site `<img>` sources with our client (which carries the
+     * AIC-User-Agent and, on test, Cloudflare Access headers) and embed them
+     * as data URIs. Images that can't be fetched are left for Prince to report.
+     */
+    protected function inlineImages(PendingRequest $client, string $html, string $baseUrl): string
+    {
+        $siteHost = parse_url($baseUrl, PHP_URL_HOST);
+        $siteScheme = parse_url($baseUrl, PHP_URL_SCHEME) ?: 'https';
+        $dataUris = [];
+
+        return preg_replace_callback(
+            '/(<img\b[^>]*?\bsrc=)(["\'])(.*?)\2/is',
+            function (array $matches) use ($client, $baseUrl, $siteHost, $siteScheme, &$dataUris) {
+                [$original, $prefix, $quote, $src] = $matches;
+                $url = html_entity_decode($src, ENT_QUOTES | ENT_HTML5);
+
+                if (str_starts_with($url, '//')) {
+                    $url = $siteScheme . ':' . $url;
+                } elseif (str_starts_with($url, '/')) {
+                    $url = rtrim($baseUrl, '/') . $url;
+                }
+
+                if (parse_url($url, PHP_URL_HOST) !== $siteHost) {
+                    return $original;
+                }
+
+                if (!array_key_exists($url, $dataUris)) {
+                    $dataUris[$url] = null;
+                    try {
+                        $response = $client->get($url);
+                        if ($response->successful()) {
+                            $contentType = $response->header('Content-Type') ?: 'application/octet-stream';
+                            $mimeType = trim(explode(';', $contentType)[0]);
+                            $dataUris[$url] = 'data:' . $mimeType . ';base64,' . base64_encode($response->body());
+                        }
+                    } catch (ConnectionException | RequestException $exception) {
+                        // Leave the original src so Prince reports the missing resource
+                    }
+                }
+
+                return $dataUris[$url] ? $prefix . $quote . $dataUris[$url] . $quote : $original;
+            },
+            $html
+        );
     }
 
     protected function path($model, $route): string
