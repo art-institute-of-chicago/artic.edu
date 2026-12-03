@@ -1,3 +1,17 @@
+<x-twill::select
+    name='variation'
+    label='Variation'
+    :options="[
+        [
+            'value' => 'default',
+            'label' => 'Default',
+        ],
+        [
+            'value' => 'special-presentation',
+            'label' => 'Special Presentation',
+        ],
+    ]"
+/>
 <x-twill::input
     name='tag'
     label='Tag'

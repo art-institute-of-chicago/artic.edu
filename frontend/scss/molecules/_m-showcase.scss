@@ -14,6 +14,8 @@
         max-width: 1500px;
 
         @include breakpoint('small-') {
+            flex-direction: column;
+            flex-wrap: unset;
             padding: 0;
 
             .showcase-header {
@@ -21,8 +23,6 @@
             }
         }
         @include breakpoint('xsmall') {
-            flex-direction: column;
-
             .showcase-header {
                 flex-basis: fit-content;
             }
@@ -158,6 +158,76 @@
 
         .showcase-title {
             margin: 0px !important;
+        }
+
+        &.showcase--variation-special-presentation {
+          background-color: $colors-scales-teal-dark !important;
+
+          .m-showcase-wrapper {
+            .m-showcase-media {
+              align-content: center;
+              background-image: url("/dist/images/tipsy-splat-left.svg"), url("/dist/images/tipsy-splat-right.svg");
+              background-position: left, right;
+              background-repeat: no-repeat, no-repeat;
+              background-origin: content-box, content-box;
+              background-size: contain, contain;
+
+              .m-showcase-image {
+                aspect-ratio: unset;
+                display: block;
+                margin: auto auto;
+                max-width: 75%;
+              }
+            }
+
+            @include breakpoint('small-') {
+              gap: 0;
+
+              .m-showcase-media {
+                background-position: top left $blocks-spacings-small, bottom right $blocks-spacings-small;
+                margin-top: $blocks-spacings-double;
+
+                .m-showcase-image {
+                  width: fit-content;
+                }
+              }
+              .m-showcase-block__text-wrapper {
+                margin: $blocks-spacings-double;
+                padding: 0;
+                width: unset;
+              }
+            }
+            @include breakpoint('medium+') {
+              .m-showcase-media {
+                margin: $blocks-spacings-double;
+
+                .m-showcase-image {
+                  width: fit-content;
+                }
+              }
+            }
+            @include breakpoint('large+') {
+              .m-showcase-media {
+                background-position: top left $blocks-spacings-double, bottom right $blocks-spacings-double;
+
+                .m-showcase-image {
+                  max-height: 450px;
+                }
+              }
+            }
+            @include breakpoint('xlarge') {
+              .m-showcase-media {
+                background-position: top left $blocks-spacings-largest, bottom right $blocks-spacings-largest;
+              }
+            }
+          }
+
+          .showcase-description,
+          .showcase-link,
+          .showcase-tag,
+          .showcase-title {
+            color: $colors-aliases-white;
+          }
         }
     }
 
