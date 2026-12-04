@@ -44,6 +44,7 @@
                 'list',
                 'media_embed',
                 'mobile_app',
+                'newsletter_signup_inline',
                 'paragraph',
                 'showcase_multiple',
                 'showcase',
