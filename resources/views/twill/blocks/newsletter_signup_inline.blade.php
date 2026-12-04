@@ -1,5 +1,17 @@
+@php
+    $currentUrl = explode('/', request()->url());
+    $type = in_array('landingPages', $currentUrl) ? \App\Models\LandingPage::find(intval($currentUrl[5]))?->type : null;
+    if ($type == 'Default') {
+        $type = null;
+    }
+@endphp
+
 @twillBlockTitle('Newsletter signup inline')
 @twillBlockIcon('text')
+
+@include('twill.partials.theme', ['types' => [$type]])
+
+@includeIf('twill.blocks.newsletter_signup_inline.' . str($type)->slug())
 
 <x-twill::input
     name='copy'
