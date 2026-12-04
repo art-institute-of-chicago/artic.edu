@@ -4,11 +4,14 @@
 <form class="m-aside-newsletter{{ (isset($variation)) ? ' '.$variation : ' ' }}{{ (isset($error) and $error) ? ' s-error' : '' }}{{ (isset($success) and $success) ? ' s-success' : '' }}" action="/subscribe" data-behavior="newsletter" novalidate>
     <fieldset>
         <legend><h2 class="title f-list-3">{!! $copy ?? 'Sign up for our enewsletter to receive updates.' !!}</h2></legend>
+        @if (isset($subtitle) and $subtitle)
+            <div class="m-aside-newsletter__subtitle f-secondary">{!! $subtitle !!}</div>
+        @endif
         <div class="m-aside-newsletter__field__wrapper">
             <span class="m-aside-newsletter__field">
                 <label for="email{{ $rand }}" class="f-secondary">Email address</label>
                 <input type="email" name="email" id="email{{ $rand }}" class="f-secondary" placeholder="{{ $placeholder ?? 'your@email.com' }}" autocomplete="email">
-                <button type="submit" class="{{ $btnFont ?? 'f-buttons' }} m-aside-newsletter__btn--submit" data-gtm-event-category="subscribe" data-gtm-event="email">Subscribe</button>
+                <button type="submit" class="{{ $btnFont ?? 'f-buttons' }} m-aside-newsletter__btn--submit" data-gtm-event-category="subscribe" data-gtm-event="email">{!! $buttonText ?? 'Subscribe' !!}</button>
             </span>
 
             {{-- Do not show for newsletter block module --}}
@@ -72,7 +75,7 @@
             @elseif (isset($variation) && strpos($variation, 'm-aside-newsletter--inline') !== false)
 
             <div class="m-aside-newsletter__also" aria-hidden="true">
-                <span class="f-secondary subtitle">Includes monthly news and announcements from the Art Institute of Chicago.</span>
+                <span class="f-secondary subtitle">{!! $disclaimer ?? 'Includes monthly news and announcements from the Art Institute of Chicago.' !!}</span>
             </div>
             <input type="hidden" name="subscriptions[]" id="subscriptions-{{ $list }}" value="{{ $list }}">
 
@@ -86,4 +89,13 @@
         @endif
 
     </fieldset>
+
+    @if (isset($image) and $image)
+        <div class="m-aside-newsletter__media">
+            @component('components.atoms._img')
+                @slot('image', $image)
+                @slot('settings', $imageSettings ?? '')
+            @endcomponent
+        </div>
+    @endif
 </form>
