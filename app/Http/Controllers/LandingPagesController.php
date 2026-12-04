@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\BlockHelpers;
+use App\Helpers\ImageHelpers;
 use App\Models\Admission;
 use App\Models\CatalogCategory;
 use App\Models\DigitalPublication;
@@ -405,7 +406,14 @@ class LandingPagesController extends FrontController
                 break;
 
             case $types->search('Tipsy'):
+                $hero = $item->imageObject('hero', 'default');
+                $mobileHero = $item->imageObject('mobile_hero', 'default');
                 $viewData = [
+                    'contrastHeader' => false,
+                    'headerMedia' => array_merge($headerMedia, [
+                        'hero' => $hero ? ImageHelpers::aic_convertFromImage($hero) : null,
+                        'mobile_hero' => $mobileHero ? ImageHelpers::aic_convertFromImage($mobileHero) : null,
+                    ]),
                     'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
                         ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
                 ];
