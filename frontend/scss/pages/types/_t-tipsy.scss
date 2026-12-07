@@ -81,6 +81,7 @@
     .showcase-header {
       font-size: $text-sizes-small;
       font-weight: $text-weights-regular;
+      letter-spacing: $text-letter-spacings-wide;
       line-height: $text-line-heights-normal;
       text-transform: uppercase;
     }
@@ -89,6 +90,10 @@
       line-height: $text-line-heights-normal;
     }
     .showcase-description {
+      font-size: $text-sizes-normal;
+      line-height: $text-line-heights-tall;
+    }
+    .showcase-link {
       font-size: $text-sizes-normal;
       line-height: $text-line-heights-tall;
     }
@@ -148,7 +153,8 @@
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description {
+      .showcase-description,
+      .showcase-link {
         flex-basis: fit-content;
         margin-top: 0;
 
