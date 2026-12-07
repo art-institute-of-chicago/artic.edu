@@ -48,3 +48,111 @@
         letter-spacing: 0.01em;
     }
 }
+
+.showcase--tipsy {
+  // Colors //
+  background-color: $colors-scales-teal-lightest;
+
+  .m-showcase-block__text-wrapper {
+    .showcase-header,
+    .showcase-title,
+    .showcase-description {
+      color: $colors-scales-grey-darkest;
+    }
+  }
+
+  &.showcase--variation-member {
+    background-color: $colors-scales-teal-dark;
+
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description {
+        color: $colors-aliases-white;
+      }
+    }
+  }
+
+  // Text //
+  .m-showcase-block__text-wrapper {
+    .showcase-header {
+      font-size: $text-sizes-small;
+      font-weight: $text-weights-regular;
+      line-height: $text-line-heights-normal;
+      text-transform: uppercase;
+    }
+    .showcase-title {
+      font-size: $text-sizes-large;
+      line-height: $text-line-heights-normal;
+    }
+    .showcase-description {
+      font-size: $text-sizes-normal;
+      line-height: $text-line-heights-tall;
+    }
+  }
+
+  // Spacing //
+  &.m-showcase-block {
+    @include breakpoint('small+') {
+      padding: $blocks-spacings-largest;
+    }
+
+    .m-showcase-wrapper {
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      gap: $blocks-spacings-large;
+
+      @include breakpoint('xsmall') {
+        flex-direction: column;
+        gap: $blocks-spacings-default;
+        margin-left: 4.6875vw;
+        margin-right: 4.6875vw;
+        width: auto;
+      }
+    }
+    .m-showcase-media, .m-showcase-block__text-wrapper {
+      flex: 1 1;
+      gap: $blocks-spacings-default;
+      margin: 0;
+      padding: 0;
+
+      @include breakpoint('small+') {
+        width: 100%;
+      }
+    }
+    .m-showcase-media {
+      margin: auto;
+      position: relative;
+      margin-top: 0;
+      min-width: unset;
+
+      @include breakpoint('xsmall') {
+        min-width: 100%;
+      }
+
+      img, video {
+        padding: 0;
+        width: 100%;
+      }
+    }
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description {
+        flex-basis: fit-content;
+        margin-top: 0;
+
+        &::before, &::after {
+          display: none;
+        }
+      }
+    }
+    .m-showcase-block__header-wrapper,
+    .m-showcase-block__text-wrapper,
+    .m-showcase-media {
+      @include breakpoint('xsmall') {
+        padding-bottom: $blocks-spacings-medium-small;
+      }
+    }
+  }
+}
