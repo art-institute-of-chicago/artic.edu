@@ -20,7 +20,7 @@
         @if ($theme == 'rlc' && $heading)
             <h3 id="{{ Str::slug(strip_tags($heading)) }}" class="showcase-header">{!! $heading !!}</h3>
         @endif
-        @if ($theme == 'rlc')
+        @if (in_array($theme, ['rlc', 'tipsy']))
             @component('components.molecules._m-media')
                 @slot('variation', 'm-showcase-media')
                 @slot('item', [

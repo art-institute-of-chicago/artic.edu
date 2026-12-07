@@ -12,6 +12,9 @@
         case 'Research Center';
             $mediaTypes = ['image', 'video', 'slideshow'];
             break;
+        case \App\Models\LandingPage::TIPSY:
+            $mediaTypes = ['video'];
+            break;
         case 'Publications';
         case 'RLC':
         default:
@@ -33,7 +36,7 @@
     :required='true'
 />
 
-@if (count($mediaTypes) > 1)
+@if (count($mediaTypes))
     @php
         $options = collect($mediaTypes)->map(function($media) {
                 return [
