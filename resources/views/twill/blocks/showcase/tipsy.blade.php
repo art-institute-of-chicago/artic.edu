@@ -3,12 +3,13 @@
     label='Variation'
     :options="[
         [
-            'value' => '',
-            'label' => 'Default',
+            'value' => 'visit',
+            'label' => 'Visit',
         ],
         [
-            'value' => 'member',
-            'label' => 'Member',
+            'value' => 'visit-member',
+            'label' => 'Visit - Member',
+        ],
         ],
     ]"
 />
