@@ -51,23 +51,26 @@
 
 .showcase--tipsy {
   // Colors //
-  background-color: $colors-scales-teal-lightest;
+  &.showcase--variation-visit {
+    background-color: $colors-scales-teal-lightest;
 
-  .m-showcase-block__text-wrapper {
-    .showcase-header,
-    .showcase-title,
-    .showcase-description {
-      color: $colors-scales-grey-darkest;
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description,
+      .showcase-link {
+        color: $colors-scales-grey-darkest;
+      }
     }
   }
-
-  &.showcase--variation-member {
+  &.showcase--variation-visit-member {
     background-color: $colors-scales-teal-dark;
 
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description {
+      .showcase-description,
+      .showcase-link {
         color: $colors-aliases-white;
       }
     }
@@ -95,6 +98,13 @@
   &.m-showcase-block {
     @include breakpoint('small+') {
       padding: $blocks-spacings-largest;
+    }
+
+    &.showcase--variation-visit,
+    &.showcase--variation-visit-member {
+      .m-showcase-wrapper {
+        flex-direction: row-reverse;
+      }
     }
 
     .m-showcase-wrapper {
