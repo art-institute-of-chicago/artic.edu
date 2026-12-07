@@ -12,6 +12,9 @@
         case 'Research Center';
             $mediaTypes = ['image', 'video', 'slideshow'];
             break;
+        case \App\Models\LandingPage::TIPSY:
+            $mediaTypes = ['video'];
+            break;
         case 'Publications';
         case 'RLC':
         default:
@@ -28,20 +31,12 @@
 @includeIf('twill.blocks.showcase.' . str($type)->slug())
 
 <x-twill::wysiwyg
-    name='title'
-    label='Title'
-    :maxlength='100'
-    :required='true'
-    :toolbar-options="[ 'italic' ]"
-/>
-
-<x-twill::wysiwyg
     name='description'
     label='Description'
     :required='true'
 />
 
-@if (count($mediaTypes) > 1)
+@if (count($mediaTypes))
     @php
         $options = collect($mediaTypes)->map(function($media) {
                 return [
