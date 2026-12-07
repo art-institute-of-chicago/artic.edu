@@ -13,7 +13,7 @@
             $mediaTypes = ['image', 'video', 'slideshow'];
             break;
         case \App\Models\LandingPage::TIPSY:
-            $mediaTypes = ['image', 'video'];
+            $mediaTypes = ['video'];
             break;
         case 'Publications';
         case 'RLC':

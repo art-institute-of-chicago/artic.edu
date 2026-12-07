@@ -51,26 +51,23 @@
 
 .showcase--tipsy {
   // Colors //
-  &.showcase--variation-visit {
-    background-color: $colors-scales-teal-lightest;
+  background-color: $colors-scales-teal-lightest;
 
-    .m-showcase-block__text-wrapper {
-      .showcase-header,
-      .showcase-title,
-      .showcase-description,
-      .showcase-link {
-        color: $colors-scales-grey-darkest;
-      }
+  .m-showcase-block__text-wrapper {
+    .showcase-header,
+    .showcase-title,
+    .showcase-description {
+      color: $colors-scales-grey-darkest;
     }
   }
-  &.showcase--variation-visit-member {
+
+  &.showcase--variation-member {
     background-color: $colors-scales-teal-dark;
 
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description,
-      .showcase-link {
+      .showcase-description {
         color: $colors-aliases-white;
       }
     }
@@ -81,7 +78,6 @@
     .showcase-header {
       font-size: $text-sizes-small;
       font-weight: $text-weights-regular;
-      letter-spacing: $text-letter-spacings-wide;
       line-height: $text-line-heights-normal;
       text-transform: uppercase;
     }
@@ -93,23 +89,12 @@
       font-size: $text-sizes-normal;
       line-height: $text-line-heights-tall;
     }
-    .showcase-link {
-      font-size: $text-sizes-normal;
-      line-height: $text-line-heights-tall;
-    }
   }
 
   // Spacing //
   &.m-showcase-block {
     @include breakpoint('small+') {
       padding: $blocks-spacings-largest;
-    }
-
-    &.showcase--variation-visit,
-    &.showcase--variation-visit-member {
-      .m-showcase-wrapper {
-        flex-direction: row-reverse;
-      }
     }
 
     .m-showcase-wrapper {
@@ -153,8 +138,7 @@
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description,
-      .showcase-link {
+      .showcase-description {
         flex-basis: fit-content;
         margin-top: 0;
 
