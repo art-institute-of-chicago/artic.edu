@@ -18,3 +18,11 @@
     label='Tag'
     :maxlength='100'
 />
+
+<x-twill::wysiwyg
+    name='title'
+    label='Title'
+    :maxlength='100'
+    :required='true'
+    :toolbar-options="[ 'italic' ]"
+/>
