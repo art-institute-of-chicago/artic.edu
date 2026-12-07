@@ -10,6 +10,13 @@
             'value' => 'visit-member',
             'label' => 'Visit - Member',
         ],
+        [
+            'value' => 'shop',
+            'label' => 'Shop',
+        ],
+        [
+            'value' => 'shop-member',
+            'label' => 'Shop - Member',
         ],
     ]"
 />
