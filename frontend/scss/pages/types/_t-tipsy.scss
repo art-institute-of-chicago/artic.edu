@@ -51,25 +51,61 @@
 
 .showcase--tipsy {
   // Colors //
-  background-color: $colors-scales-teal-lightest;
+  &.showcase--variation-visit {
+    background-color: $colors-scales-teal-lightest;
 
-  .m-showcase-block__text-wrapper {
-    .showcase-header,
-    .showcase-title,
-    .showcase-description {
-      color: $colors-scales-grey-darkest;
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description,
+      .showcase-link {
+        color: $colors-scales-grey-darkest;
+      }
     }
   }
-
-  &.showcase--variation-member {
+  &.showcase--variation-visit-member {
     background-color: $colors-scales-teal-dark;
 
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description {
+      .showcase-description,
+      .showcase-link {
         color: $colors-aliases-white;
       }
+    }
+  }
+  &.showcase--variation-shop {
+    background-color: transparent;
+    background-image: url("/dist/images/tipsy-splat-full.svg");
+    background-origin: border-box;
+    background-repeat: no-repeat;
+
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description,
+      .showcase-link {
+        color: $colors-scales-grey-darkest;
+      }
+    }
+  }
+  &.showcase--variation-shop-member {
+    background-color: $colors-scales-blue-lightest;
+
+    .m-showcase-block__text-wrapper {
+      .showcase-header,
+      .showcase-title,
+      .showcase-description,
+      .showcase-link {
+        color: $colors-scales-grey-darkest;
+      }
+    }
+  }
+  &.showcase--variation-shop,
+  &.showcase--variation-shop-member {
+    .m-media__img {
+      background-color: transparent;
     }
   }
 
@@ -78,6 +114,7 @@
     .showcase-header {
       font-size: $text-sizes-small;
       font-weight: $text-weights-regular;
+      letter-spacing: $text-letter-spacings-wide;
       line-height: $text-line-heights-normal;
       text-transform: uppercase;
     }
@@ -89,24 +126,55 @@
       font-size: $text-sizes-normal;
       line-height: $text-line-heights-tall;
     }
+    .showcase-link {
+      font-size: $text-sizes-normal;
+      line-height: $text-line-heights-tall;
+    }
   }
 
   // Spacing //
   &.m-showcase-block {
+    margin-top: 0;
+
     @include breakpoint('small+') {
       padding: $blocks-spacings-largest;
     }
 
+    &.showcase--variation-visit,
+    &.showcase--variation-visit-member {
+      .m-showcase-wrapper {
+        flex-direction: row-reverse;
+      }
+    }
+    &.showcase--variation-shop,
+    &.showcase--variation-shop-member {
+      @include breakpoint('xsmall') {
+        background-position: center top;
+        background-size: 100%;
+      }
+      @include breakpoint('small+') {
+        background-position: left center;
+        background-size: 50% auto;
+      }
+
+      .m-showcase-wrapper {
+        flex-direction: row;
+      }
+      .m-media__img img {
+        aspect-ratio: unset;
+        max-height: 300px;
+        object-fit: contain;
+      }
+    }
+
     .m-showcase-wrapper {
-      flex-direction: row-reverse;
       flex-wrap: wrap;
       gap: $blocks-spacings-large;
 
       @include breakpoint('xsmall') {
         flex-direction: column;
         gap: $blocks-spacings-default;
-        margin-left: 4.6875vw;
-        margin-right: 4.6875vw;
+        margin: $blocks-spacings-double;
         width: auto;
       }
     }
@@ -123,7 +191,6 @@
     .m-showcase-media {
       margin: auto;
       position: relative;
-      margin-top: 0;
       min-width: unset;
 
       @include breakpoint('xsmall') {
@@ -138,7 +205,8 @@
     .m-showcase-block__text-wrapper {
       .showcase-header,
       .showcase-title,
-      .showcase-description {
+      .showcase-description,
+      .showcase-link {
         flex-basis: fit-content;
         margin-top: 0;
 
@@ -147,11 +215,36 @@
         }
       }
     }
-    .m-showcase-block__header-wrapper,
-    .m-showcase-block__text-wrapper,
-    .m-showcase-media {
-      @include breakpoint('xsmall') {
-        padding-bottom: $blocks-spacings-medium-small;
+  }
+
+  // Animation //
+  @keyframes wiggle {
+    25% {
+      transform: rotate(0);
+    }
+    30% {
+      transform: rotate(3deg);
+    }
+    35% {
+      transform: rotate(-3deg);
+    }
+    40% {
+      transform: rotate(3deg);
+    }
+    45% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(0);
+    }
+  }
+  &.showcase--variation-shop,
+  &.showcase--variation-shop-member {
+    .m-media__img {
+      animation: none;
+
+      &:hover {
+        animation: wiggle 1s;
       }
     }
   }
