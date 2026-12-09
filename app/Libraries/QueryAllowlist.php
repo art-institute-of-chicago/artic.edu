@@ -55,11 +55,15 @@ class QueryAllowlist
      * tries them: registration order, with fallback routes last. Web routes are
      * bound to the requesting host (see bootstrap/app.php); routes bound to
      * other hosts, such as the kiosk and public API ones, are left out.
+     *
+     * API routes are left out too: Laravel doesn't sanitize them, and the
+     * worker passes /api/ through without consulting the allowlist.
      */
     private function routes(string $host): array
     {
         [$fallbacks, $routes] = collect($this->router->getRoutes()->get('GET'))
             ->filter(fn (Route $route) => self::answersOn($route, $host))
+            ->reject(fn (Route $route) => in_array('api', $route->middleware(), true))
             ->partition(fn (Route $route) => $route->isFallback);
 
         return $routes->merge($fallbacks)->all();
