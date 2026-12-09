@@ -122,6 +122,7 @@ Route::middleware('cache.headers:public;max_age=120')
             'allowed_query_params' => [
                 'filter',
                 'sort',
+                'search',
             ]
         ], function () {
             Route::get('/landingpages/{id}/{slug?}', [LandingPagesController::class, 'show'])
@@ -132,40 +133,7 @@ Route::middleware('cache.headers:public;max_age=120')
         // Collection routes
         Route::group([
             'middleware' => [SanitizeQueryParameters::class],
-            'allowed_query_params' => [
-                'angle',
-                'artist_ids',
-                'artwork_type_id',
-                'classification_ids',
-                'color',
-                'date-end',
-                'date-start',
-                'department_ids',
-                'gallery_ids',
-                'has_advanced_imaging',
-                'has_educational_resources',
-                'has_multimedia',
-                'is_deaccessioned',
-                'is_on_view',
-                'is_public_domain',
-                'is_recent_acquisition',
-                'material_ids',
-                'page',
-                'place_ids',
-                'q',
-                'sort_by',
-                'style_ids',
-                'subject_ids',
-                'technique_ids',
-                'theme_ids',
-                // Checking to see if these are used by marketing
-                // 'utm',
-                // 'utm_campaign',
-                // 'utm_content',
-                // 'utm_medium',
-                // 'utm_source',
-                // 'utm_term',
-            ]
+            'allowed_query_params' => CollectionController::QUERY_PARAMS,
         ], function () {
             Route::get('/collection', [CollectionController::class, 'index'])->name('collection');
         });
@@ -182,15 +150,24 @@ Route::middleware('cache.headers:public;max_age=120')
 
         Route::group([
             'middleware' => [SanitizeQueryParameters::class],
-            'allowed_query_params' => [
-                'categoryQuery',
-            ]
+            // The facet search box keeps the active collection filters
+            'allowed_query_params' => array_merge(
+                CollectionController::QUERY_PARAMS,
+                ['categoryQuery']
+            ),
         ], function () {
             Route::get('/collection/categorySearch/{categoryName}', [CollectionController::class, 'categorySearch'])->name('collection.categorySearch');
         });
 
         // Collection Publications Printed Publications
-        Route::get('/print-publications', [PrintedPublicationsController::class, 'index'])->name('collection.publications.printed-publications');
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => [
+                'category',
+            ]
+        ], function () {
+            Route::get('/print-publications', [PrintedPublicationsController::class, 'index'])->name('collection.publications.printed-publications');
+        });
         Route::get('/print-publications/{id}/{slug?}', [PrintedPublicationsController::class, 'show'])
             ->whereNumber('id')
             ->name('collection.publications.printed-publications.show');
@@ -324,17 +301,24 @@ Route::middleware('cache.headers:public;max_age=120')
         Route::get('/videos/shorts/{id}/next', [ShortsController::class, 'next'])
             ->whereNumber('id')
             ->name('shorts.next');
-        Route::get('/videos/{id}/{slug?}', [VideoController::class, 'show'])
-            ->whereNumber('id')
-            ->name('videos.show');
         Route::get('/playlists/{id}', [PlaylistController::class, 'show'])
             ->whereNumber('id')
             ->name('playlists.show');
-        Route::get('/playlists/{playlist}/videos/{video}/{slug?}', [PlaylistVideoController::class, 'show'])
-            ->whereNumber('playlist')
-            ->whereNumber('video')
-            ->scopeBindings()
-            ->name('playlists.videos.show');
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => [
+                'transcript',
+            ]
+        ], function () {
+            Route::get('/videos/{id}/{slug?}', [VideoController::class, 'show'])
+                ->whereNumber('id')
+                ->name('videos.show');
+            Route::get('/playlists/{playlist}/videos/{video}/{slug?}', [PlaylistVideoController::class, 'show'])
+                ->whereNumber('playlist')
+                ->whereNumber('video')
+                ->scopeBindings()
+                ->name('playlists.videos.show');
+        });
 
         // Mirador kiosk routes
         Route::get('mirador', function () {
@@ -493,6 +477,7 @@ Route::middleware('cache.headers:public;max_age=120')
             'allowed_query_params' => [
                 'filter',
                 'sort',
+                'search',
             ]
         ], function () {
             // Excludes 'api/' and 'up' so they don't get treated as web routes

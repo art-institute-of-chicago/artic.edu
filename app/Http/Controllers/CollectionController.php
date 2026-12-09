@@ -15,6 +15,36 @@ class CollectionController extends BaseScopedController
 
     public const DESCRIPTION = "Discover art by Van Gogh, Picasso, Warhol & more in the Art Institute's collection spanning 5,000 years of creativity.";
 
+    /**
+     * Query parameters the collection filters read, allowed on /collection and
+     * /collection/categorySearch (see routes/web.php).
+     */
+    public const QUERY_PARAMS = [
+        'angle',
+        'artist_ids',
+        'artwork_type_id',
+        'classification_ids',
+        'color',
+        'date-end',
+        'date-start',
+        'department_ids',
+        'gallery_ids',
+        'has_advanced_imaging',
+        'has_educational_resources',
+        'has_multimedia',
+        'is_deaccessioned',
+        'is_on_view',
+        'is_public_domain',
+        'is_recent_acquisition',
+        'material_ids',
+        'place_ids',
+        'sort_by',
+        'style_ids',
+        'subject_ids',
+        'technique_ids',
+        'theme_ids',
+    ];
+
     protected $apiRepository;
     protected $searchRepository;
 
