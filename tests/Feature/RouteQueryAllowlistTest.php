@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Query parameters that controllers read must be allowed on their routes, or
  * SanitizeQueryParameters redirects them away. The edge worker in the
- * cloudflare-routing repo mirrors these lists.
+ * cloudflare-routing repo reads the same lists from /api/v1/query-allowlist.json.
  */
 class RouteQueryAllowlistTest extends BaseTestCase
 {
