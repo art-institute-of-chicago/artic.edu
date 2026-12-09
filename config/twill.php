@@ -178,7 +178,7 @@ return [
      */
     'auth_login_redirect_path' => null,
 
-    'templates_on_frontend_domain' => true,
+    'templates_on_frontend_domain' => false,
 
     'google_maps_api_key' => env('GOOGLE_MAPS_API_KEY'),
 
