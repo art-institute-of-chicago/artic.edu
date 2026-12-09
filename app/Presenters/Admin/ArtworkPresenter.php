@@ -415,11 +415,11 @@ class ArtworkPresenter extends BasePresenter
             }
         }
 
-        $apiTab = $this->getTabbedTombstoneApiTab();
+        // $apiTab = $this->getTabbedTombstoneApiTab();
 
-        if ($apiTab) {
-            $tabs[] = $apiTab;
-        }
+        // if ($apiTab) {
+        //     $tabs[] = $apiTab;
+        // }
 
         return [
             'type' => 'tabbed-tombstone',
