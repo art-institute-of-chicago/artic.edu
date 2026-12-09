@@ -27,6 +27,7 @@ use App\Http\Controllers\API\SponsorsController;
 use App\Http\Controllers\API\StaticPagesController;
 use App\Http\Controllers\API\VideosController;
 use App\Http\Controllers\API\MyMuseumTourController;
+use App\Http\Controllers\QueryAllowlistController;
 use App\Http\Controllers\SeamlessImagesController;
 
 /*
@@ -188,4 +189,9 @@ Route::group(['prefix' => 'v1'], function () {
      */
     Route::get('my-museum-tour/{id}', [MyMuseumTourController::class, 'show']);
     Route::post('my-museum-tour', [MyMuseumTourController::class, 'store']);
+
+    /**
+     * Query-parameter allowlists for the cloudflare-routing edge worker ----------------
+     */
+    Route::get('query-allowlist.json', QueryAllowlistController::class)->name('api.query-allowlist');
 });
