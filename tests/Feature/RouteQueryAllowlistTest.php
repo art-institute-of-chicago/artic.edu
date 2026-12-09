@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Query parameters that controllers read must be allowed on their routes, or
  * SanitizeQueryParameters redirects them away. The edge worker in the
- * cloudflare-routing repo mirrors these lists.
+ * cloudflare-routing repo reads the same lists from /api/v1/query-allowlist.json.
  */
 class RouteQueryAllowlistTest extends BaseTestCase
 {
@@ -29,6 +29,13 @@ class RouteQueryAllowlistTest extends BaseTestCase
             'exhibition search time' => ['/search/exhibitions?q=monet&time=past'],
             'enews email' => ['/enews?e=abc&unsubscribe=1'],
             'print everywhere' => ['/visit?print=true'],
+            'collection filters' => ['/collection?q=monet&style_ids=TM-1&is_on_view=1'],
+            'category search keeps collection filters' => ['/collection/categorySearch/artists?categoryQuery=mon&style_ids=TM-1&is_on_view=1&sort_by=title'],
+            'landing page search' => ['/landingpages/1/publications?search=monet&filter=catalogue'],
+            'generic page search' => ['/publications?search=monet&filter=catalogue'],
+            'print publications category' => ['/print-publications?category=3'],
+            'video transcript' => ['/videos/12/some-video?transcript=true'],
+            'playlist video transcript' => ['/playlists/3/videos/12/some-video?transcript=true'],
         ];
     }
 
@@ -38,6 +45,9 @@ class RouteQueryAllowlistTest extends BaseTestCase
             'artist unknown filter' => ['/artists/35809/claude-monet?ef-unknown=1', '/artists/35809/claude-monet'],
             'press releases unknown' => ['/press/press-releases?year=2024&spam=1', '/press/press-releases?year=2024'],
             'search time on other tabs' => ['/search/artists?q=monet&time=past', '/search/artists?q=monet'],
+            'category search unknown' => ['/collection/categorySearch/artists?categoryQuery=mon&spam=1', '/collection/categorySearch/artists?categoryQuery=mon'],
+            'print publications unknown' => ['/print-publications?category=3&spam=1', '/print-publications?category=3'],
+            'transcript on other pages' => ['/articles/5/some-article?transcript=true', '/articles/5/some-article'],
         ];
     }
 
