@@ -79,6 +79,31 @@ Route::group([
 
 Route::post('/email-subscriptions', [EmailSubscriptionsController::class, 'store'])->name('forms.email-subscriptions.store');
 
+// Form pages render a CSRF token and read validation errors from the session
+Route::get('/educators/visit-on-my-own/educator-admission-request', [EducatorAdmissionController::class, 'index'])->name('forms.educator-admission-request');
+Route::get('/educators/visit-on-my-own/educator-admission-request/thanks', [EducatorAdmissionController::class, 'thanks'])->name('forms.educator-admission-request.thanks');
+Route::get('/press/filming-policy/filming-photo-shoot-proposal-form', [FilmingAndPhotoShootProposalController::class, 'index'])->name('forms.filming-proposal');
+Route::get('/press/filming-policy/filming-photo-shoot-proposal-form/thanks', [FilmingAndPhotoShootProposalController::class, 'thanks'])->name('forms.filming-proposal.thanks');
+Route::get('/email-subscriptions/thanks', [EmailSubscriptionsController::class, 'thanks'])->name('forms.email-subscriptions.thanks');
+
+// Newsletter subscription
+Route::post('/subscribe', [SubscribeController::class, 'store'])->name('subscribe');
+
+// Issues the CSRF token for pages served from the edge cache (see refreshCsrfToken.js)
+Route::group([
+    'middleware' => [SanitizeQueryParameters::class],
+    'allowed_query_params' => [
+        'id',
+        'model',
+    ]
+], function () {
+    Route::get('/ajaxData', [FrontController::class, 'getAjaxData'])->name('ajaxData');
+});
+
+// Behind basic authentication, so it must never be cached publicly
+Route::get('/press/art-institute-images', [GenericPagesController::class, 'show'])
+    ->defaults('slug', 'press/art-institute-images');
+
 
 // Group: Excludes the 'sessionless' middleware group (see bootstrap/app.php) so no
 // Set-Cookie header is sent. The CSRF token embedded in the shared layout is
@@ -88,16 +113,6 @@ Route::middleware('cache.headers:public;max_age=120')
     ->group(function () {
 
         Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots-txt');
-
-        Route::group([
-            'middleware' => [SanitizeQueryParameters::class],
-            'allowed_query_params' => [
-                'id',
-                'model',
-            ]
-        ], function () {
-            Route::get('/ajaxData', [FrontController::class, 'getAjaxData'])->name('ajaxData');
-        });
 
         // Landing Page
         Route::get('/', [LandingPagesController::class, 'slugHome'])
@@ -208,9 +223,6 @@ Route::middleware('cache.headers:public;max_age=120')
                 ->whereNumber('id')
                 ->name('collection.resources.educator-resources.show');
         });
-
-        // Newsletter subscription
-        Route::post('/subscribe', [SubscribeController::class, 'store'])->name('subscribe');
 
         // Search routes
         Route::group([
@@ -399,17 +411,6 @@ Route::middleware('cache.headers:public;max_age=120')
         Route::get('/press/exhibition-press-room/{id}/{slug?}', [ExhibitionPressRoomController::class, 'show'])
             ->whereNumber('id')
             ->name('about.exhibitionPressRooms.show');
-
-        // Educator admission request
-        Route::get('/educators/visit-on-my-own/educator-admission-request', [EducatorAdmissionController::class, 'index'])->name('forms.educator-admission-request');
-        Route::get('/educators/visit-on-my-own/educator-admission-request/thanks', [EducatorAdmissionController::class, 'thanks'])->name('forms.educator-admission-request.thanks');
-
-        // Filming and photo shoot proposal
-        Route::get('/press/filming-policy/filming-photo-shoot-proposal-form', [FilmingAndPhotoShootProposalController::class, 'index'])->name('forms.filming-proposal');
-        Route::get('/press/filming-policy/filming-photo-shoot-proposal-form/thanks', [FilmingAndPhotoShootProposalController::class, 'thanks'])->name('forms.filming-proposal.thanks');
-
-        // Email subscriptions request
-        Route::get('/email-subscriptions/thanks', [EmailSubscriptionsController::class, 'thanks'])->name('forms.email-subscriptions.thanks');
 
         Route::get('enews', function () {
             return redirect()->route('forms.email-subscriptions', request()->all());
