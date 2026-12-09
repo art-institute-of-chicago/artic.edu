@@ -238,9 +238,16 @@ Route::middleware('cache.headers:public;max_age=120')
             Route::get('/search/artworks', [SearchController::class, 'artworks'])->name('search.artworks');
             Route::get('/search/press-releases', [SearchController::class, 'pressReleases'])->name('search.press-releases');
             Route::get('/search/educator-resources', [SearchController::class, 'educatorResources'])->name('search.educator-resources');
-            Route::get('/search/exhibitions', [SearchController::class, 'exhibitions'])->name('search.exhibitions');
             Route::get('/search/interactive-features', [SearchController::class, 'interactiveFeatures'])->name('search.interactive-features');
             Route::get('/search/highlights', [SearchController::class, 'highlights'])->name('search.highlights');
+        });
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => [
+                'time',
+            ]
+        ], function () {
+            Route::get('/search/exhibitions', [SearchController::class, 'exhibitions'])->name('search.exhibitions');
         });
 
         // Events routes
@@ -385,23 +392,41 @@ Route::middleware('cache.headers:public;max_age=120')
             ->whereNumber('id')
             ->name('galleries.show');
 
-        // Artist / tag page
-        Route::get('/artists/{id}/{slug?}', [ArtistController::class, 'show'])
-            ->whereNumber('id')
-            ->name('artists.show');
+        // Artist and highlight pages show Explore Further results
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => array_merge(
+                \App\Libraries\ExploreFurther\BaseService::VALID_FILTERS,
+                ['ef-all_ids']
+            ),
+        ], function () {
+            // Artist / tag page
+            Route::get('/artists/{id}/{slug?}', [ArtistController::class, 'show'])
+                ->whereNumber('id')
+                ->name('artists.show');
+
+            // Highlights
+            Route::get('/highlights/{id}/{slug?}', [HighlightsController::class, 'show'])
+                ->whereNumber('id')
+                ->name('highlights.show');
+        });
 
         // Department / tag page
         Route::get('/departments/{id}/{slug?}', [DepartmentController::class, 'show'])->name('departments.show');
 
-        // Highlights
-        Route::get('/highlights/{id}/{slug?}', [HighlightsController::class, 'show'])
-            ->whereNumber('id')
-            ->name('highlights.show');
         Route::get('/highlights', [HighlightsController::class, 'index'])->name('highlights.index');
 
         // About
-        Route::get('/press/press-releases', [PressReleasesController::class, 'index'])->name('about.press');
-        Route::get('/press/archive', [PressReleasesController::class, 'archive'])->name('about.press.archive');
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => [
+                'year',
+                'month',
+            ]
+        ], function () {
+            Route::get('/press/press-releases', [PressReleasesController::class, 'index'])->name('about.press');
+            Route::get('/press/archive', [PressReleasesController::class, 'archive'])->name('about.press.archive');
+        });
         Route::redirect('/press/archives', '/press/archive');
         Route::get('/press/press-releases/{id}/{slug?}', [PressReleasesController::class, 'show'])
             ->whereNumber('id')
@@ -412,11 +437,20 @@ Route::middleware('cache.headers:public;max_age=120')
             ->whereNumber('id')
             ->name('about.exhibitionPressRooms.show');
 
-        Route::get('enews', function () {
-            return redirect()->route('forms.email-subscriptions', request()->all());
-        });
-        Route::get('e-news', function () {
-            return redirect()->route('forms.email-subscriptions', request()->all());
+        // Pass the email subscriptions parameters on to the form
+        Route::group([
+            'middleware' => [SanitizeQueryParameters::class],
+            'allowed_query_params' => [
+                'e',
+                'unsubscribe',
+            ]
+        ], function () {
+            Route::get('enews', function () {
+                return redirect()->route('forms.email-subscriptions', request()->all());
+            });
+            Route::get('e-news', function () {
+                return redirect()->route('forms.email-subscriptions', request()->all());
+            });
         });
 
         // Digital Explorer
