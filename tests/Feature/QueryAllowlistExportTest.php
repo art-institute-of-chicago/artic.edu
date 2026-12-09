@@ -43,6 +43,35 @@ class QueryAllowlistExportTest extends BaseTestCase
         }
     }
 
+    /**
+     * API routes are left out because the worker passes /api/ through without
+     * consulting the allowlist. That's only safe while every API route is
+     * under /api/; one elsewhere would fall to another pattern, such as the
+     * catch-all, and lose query keys Laravel allows.
+     */
+    public function test_api_routes_are_left_out(): void
+    {
+        foreach ($this->export()['routes'] as $route) {
+            $this->assertStringStartsNotWith('^/api/', $route['pattern']);
+        }
+    }
+
+    public function test_every_api_route_is_under_api(): void
+    {
+        $apiRoutes = collect(Route::getRoutes()->getRoutes())
+            ->filter(fn ($route) => in_array('api', $route->middleware(), true));
+
+        $this->assertNotEmpty($apiRoutes);
+
+        // `/api` itself only redirects to /api/v1 without the query string, so
+        // it doesn't matter which allowlist the worker applies to it
+        $apiRoutes = $apiRoutes->reject(fn ($route) => $route->uri() === 'api');
+
+        foreach ($apiRoutes as $route) {
+            $this->assertStringStartsWith('api/', $route->uri(), "API route {$route->uri()} isn't under /api/, so the worker would apply another route's allowlist to it");
+        }
+    }
+
     public static function paths(): array
     {
         return collect([
@@ -75,7 +104,6 @@ class QueryAllowlistExportTest extends BaseTestCase
             '/visit',
             '/visit/deeper/page',
             '/caf%C3%A9',
-            '/api/v1/hours',
         ])->mapWithKeys(fn ($path) => [$path => [$path]])->all();
     }
 
