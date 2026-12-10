@@ -134,7 +134,9 @@
 
   // Spacing //
   &.m-showcase-block {
+    margin-left: calc(50% - 50vw);
     margin-top: 0;
+    width: 100dvw;
 
     @include breakpoint('small+') {
       padding: $blocks-spacings-largest;
