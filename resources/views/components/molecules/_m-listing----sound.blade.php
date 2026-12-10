@@ -1,5 +1,5 @@
 @php
-    $title = $item->display_title ?: $item->title;
+    $title = $item->display_title ?? $item->title;
 @endphp
 {{-- This assumes `href` is a direct link to an MP3 file --}}
 <li class="m-listing m-listing--inline m-listing--sound">
