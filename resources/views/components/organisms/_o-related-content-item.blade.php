@@ -11,11 +11,11 @@
             'ratio' => null,
             'srcset' => ImageHelpers::SRCSET_WIDTHS,
             'sizes' => ImageHelpers::aic_imageSizes(array(
-                'xsmall' => '58',
-                'small' => '58',
-                'medium' => '38',
-                'large' => '28',
-                'xlarge' => '28',
+                'xsmall' => '28',
+                'small' => '28',
+                'medium' => '13',
+                'large' => '13',
+                'xlarge' => '13',
             )),
         );
     @endphp
