@@ -251,3 +251,65 @@
     }
   }
 }
+
+.tipsy>.o-gallery {
+  // Colors //
+  background-color: $colors-scales-teal-dark;
+
+  .o-gallery__caption {
+    color: $colors-aliases-white;
+
+    .hr {
+      border-top-color: $colors-aliases-white;
+    }
+  }
+  figcaption {
+    .f-caption {
+      color: $colors-aliases-white;
+    }
+  }
+
+  // Text //
+  figcaption {
+    .f-caption-title {
+      display: none;
+    }
+    .f-caption:has(>:nth-child(2))>:first-child {
+      display: none;
+    }
+    .f-caption {
+      font-size: $text-sizes-medium;
+      font-weight: $text-weights-regular;
+      line-height: $text-line-heights-tall;
+    }
+  }
+
+  // Spacing //
+  .o-gallery__caption {
+    margin-top: $blocks-spacings-medium-small;
+    width: 100%;
+  }
+  .o-gallery__media-wrapper {
+    margin-bottom: $blocks-spacings-medium-small;
+    padding-top: $blocks-spacings-medium;
+  }
+  .o-gallery__media {
+    gap: $blocks-spacings-medium-small;
+  }
+  .m-media--gallery {
+    flex-shrink: 1;
+    margin-left: 0;
+    max-width: unset;
+
+    .m-media__img {
+      width: max-content;
+    }
+    img {
+      height: 50vh;
+    }
+  }
+  figcaption {
+    margin-top: $blocks-spacings-medium-small;
+    padding-right: 0;
+  }
+}
