@@ -247,6 +247,9 @@
     }
 
     &.showcase--rlc {
+        margin-left: calc(50% - 50vw);
+        width: 100vw;
+
         .showcase-header {
             letter-spacing: 1.89px;
         }
