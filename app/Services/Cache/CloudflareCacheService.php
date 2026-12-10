@@ -15,8 +15,9 @@ class CloudflareCacheService
     {
         if ($paths !== []) {
             try {
+                $host = preg_replace('#^https?://#', '', rtrim(config('app.url'), '/'));
                 $postData = [
-                    'files' => $paths,
+                    'prefixes' => array_map(fn ($path) => $host . $path, $paths),
                 ];
                 $postString = Utils::jsonEncode($postData);
 
