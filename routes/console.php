@@ -20,6 +20,6 @@ Schedule::command('session:garbage-collect')->hourly()->sentryMonitor();
 
 // Let production have the whole API quota
 if (App::environment('production')) {
-    Schedule::command('youtube:videos-and-playlists')->hourlyAt(17)->withoutOverlapping()->sentryMonitor();
-    Schedule::command('youtube:captions')->hourlyAt(47)->withoutOverlapping()->sentryMonitor();
+    Schedule::command('youtube:videos-and-playlists')->dailyAt('01:17')->withoutOverlapping()->sentryMonitor();
+    Schedule::command('youtube:captions')->dailyAt('03:47')->withoutOverlapping()->sentryMonitor();
 }
