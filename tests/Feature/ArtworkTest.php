@@ -168,6 +168,7 @@ class ArtworkTest extends BaseTestCase
 
     public function test_artwork_show_renders_api_and_linked_data_tab_with_api_and_iiif_rows(): void
     {
+        $this->markTestSkipped('Skipped until we add the API tab back in.');
         $artwork = Artwork::factory()->make([
             'api_link' => 'https://api.artic.edu/api/v1/artworks/9999',
             'is_public_domain' => true,
@@ -184,6 +185,7 @@ class ArtworkTest extends BaseTestCase
 
     public function test_artwork_show_api_and_linked_data_tab_omits_rows_without_values(): void
     {
+        $this->markTestSkipped('Skipped until we add the API tab back in.');
         $artwork = Artwork::factory()->make([
             'is_public_domain' => false,
         ]);
@@ -209,7 +211,8 @@ class ArtworkTest extends BaseTestCase
         $response->assertOk();
         $response->assertSee('Object information is a work in progress');
         $response->assertSee('o-tabbed-tombstone__copy', false);
-        $response->assertSee('o-tabbed-tombstone__row-copy', false);
+        // Skipped until we add the API tab back in.
+        // $response->assertSee('o-tabbed-tombstone__row-copy', false);
         $response->assertSee('data-copy-value=', false);
         $response->assertSee('data-copy="', false);
         $response->assertSee('2024.123');
@@ -270,6 +273,7 @@ class ArtworkTest extends BaseTestCase
 
     public function test_artwork_show_tabbed_tombstone_renders_one_caption_and_keeps_iiif_in_api_tab(): void
     {
+        $this->markTestSkipped('Skipped until we add the API tab back in.');
         $artwork = Artwork::factory()->make([
             'api_link' => 'https://api.artic.edu/api/v1/artworks/9999',
             'is_public_domain' => true,
@@ -317,6 +321,7 @@ class ArtworkTest extends BaseTestCase
 
     public function test_tabbed_tombstone_reads_ulan_id_from_the_artist_record(): void
     {
+        $this->markTestSkipped('Skipped until we add the API tab back in.');
         $artwork = Artwork::factory()->make([
             'artist_pivots' => [
                 (object) [
