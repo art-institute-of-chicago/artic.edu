@@ -1,5 +1,5 @@
 .p-t-tipsy {
-    .m-aside-newsletter {
+    .m-aside-newsletter:not(.m-aside-newsletter--tipsy) {
         display: none;
     }
 }
