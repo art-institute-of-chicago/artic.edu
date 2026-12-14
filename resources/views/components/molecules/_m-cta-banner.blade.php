@@ -24,7 +24,7 @@
         <{{ $tag }} @class([
                         'm-cta-banner',
                         'm-cta-banner--with-image' => isset($image),
-                        isset($variation) ?? $variation,
+                        $variation ?? null,
                         'm-cta-banner--aic-ct' => $my_museum_tour,
                         'm-cta-banner--aic-ct-with-image' => isset($image) && $my_museum_tour,
                         'm-cta-banner--aic-ct-no-image' => !isset($image) && $my_museum_tour,
