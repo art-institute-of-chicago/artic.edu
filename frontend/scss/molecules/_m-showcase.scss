@@ -165,11 +165,9 @@
 
           .m-showcase-wrapper {
             .m-showcase-media {
-              align-content: center;
               background-image: url("/frontend/tipsy/tipsy-splat-left.svg"), url("/frontend/tipsy/tipsy-splat-right.svg");
-              background-position: left, right;
-              background-repeat: no-repeat, no-repeat;
               background-origin: content-box, content-box;
+              background-repeat: no-repeat, no-repeat;
               background-size: contain, contain;
 
               .m-showcase-image {
@@ -205,6 +203,15 @@
                   width: fit-content;
                 }
               }
+              .m-showcase-block__text-wrapper {
+                gap: $blocks-spacings-medium-small;
+
+                .showcase-title {
+                    &::before {
+                      display: none;
+                    }
+                  }
+              }
             }
             @include breakpoint('large+') {
               .m-showcase-media {
@@ -227,6 +234,7 @@
           .showcase-tag,
           .showcase-title {
             color: $colors-aliases-white;
+            margin: 0;
           }
         }
     }
