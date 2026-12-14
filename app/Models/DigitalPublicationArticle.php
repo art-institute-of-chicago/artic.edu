@@ -182,8 +182,8 @@ class DigitalPublicationArticle extends AbstractModel implements Sortable
     public function getUrlWithoutSlugAttribute()
     {
         return route('collection.publications.digital-publications-articles.show', [
-            'pubId' => $this->digitalPublication()->get()->pluck('id'),
-            'pubSlug' => $this->digitalPublication()->get()->pluck('slug'),
+            'pubId' => $this->digitalPublication()->get()->pluck('id')->first(),
+            'pubSlug' => $this->digitalPublication()->get()->pluck('slug')->first(),
             'id' => $this->id,
         ]);
     }
