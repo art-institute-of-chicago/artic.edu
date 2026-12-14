@@ -24,7 +24,54 @@ foreach (\App\Models\Event::$eventTypes as $key => $eventType) {
 
 $programs = app(EventProgramRepository::class)->listAll('name');
 
+$variations = [
+    [
+        'value' => 'default',
+        'label' => 'Default',
+    ],
+    [
+        'value' => 'rows',
+        'label' => 'Rows, grouped by date',
+    ],
+];
+
+$counts = [
+    [
+        'value' => 2,
+        'label' => '2',
+    ],
+    [
+        'value' => 4,
+        'label' => '4',
+    ],
+    [
+        'value' => 8,
+        'label' => '8',
+    ],
+];
+
 @endphp
+
+<x-twill::select
+    name='variation'
+    label='Variation'
+    default='default'
+    :options='$variations'
+/>
+
+<x-twill::formConnectedFields
+    field-name='variation'
+    field-values='rows'
+    :render-for-blocks='true'
+    :keep-alive='true'
+>
+    <x-twill::select
+        name='count'
+        label='Number of events'
+        default='4'
+        :options='$counts'
+    />
+</x-twill::formConnectedFields>
 
 <x-twill::input
     name='title'
