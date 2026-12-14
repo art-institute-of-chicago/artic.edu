@@ -1,6 +1,17 @@
 @extends('twill::layouts.form')
 
 @section('contentFields')
+    <x-twill::select
+        name='variation'
+        label='Page variation'
+        placeholder='Select page variation'
+        default='default'
+        :options="[
+            ['value' => 'default', 'label' => 'Default'],
+            ['value' => 'membership', 'label' => 'Membership'],
+        ]"
+    />
+
     <x-twill::input
         name='title'
         label='Title'
@@ -69,6 +80,35 @@
             withoutSeparator='true'
         />
     </x-twill::formFieldset>
+
+    <x-twill::formConnectedFields
+        field-name='variation'
+        :field-values="['default']"
+        :render-for-blocks='false'
+        :keep-alive='true'
+    >
+        <x-twill::formFieldset title="Events" id="events-section">
+            @php
+                $eventsSectionBlocks = BlockHelpers::getBlocksForEditor(['list', 'events']);
+            @endphp
+            <x-twill::block-editor
+                name='events'
+                :blocks='$eventsSectionBlocks'
+                withoutSeparator='true'
+            />
+        </x-twill::formFieldset>
+
+        <x-twill::formFieldset title="Membership Banner" id="membership-banner">
+            @php
+                $membershipBlocks = BlockHelpers::getBlocksForEditor(['custom_banner']);
+            @endphp
+            <x-twill::block-editor
+                name='membership'
+                :blocks='$membershipBlocks'
+                withoutSeparator='true'
+            />
+        </x-twill::formFieldset>
+    </x-twill::formConnectedFields>
 
     <x-twill::formFieldset title="FAQs" id="faq">
         <x-twill::input
