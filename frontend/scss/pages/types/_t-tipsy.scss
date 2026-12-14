@@ -325,3 +325,384 @@
     padding-right: 0;
   }
 }
+
+.events-section {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 2045 / 2103;
+    background: url('/frontend/tipsy/tipsy-splat-events.svg') no-repeat center bottom / 100% auto;
+    pointer-events: none;
+  }
+
+  > .m-title-bar,
+  > .o-row-listing,
+  > .o-blocks__block {
+    position: relative;
+    z-index: 1;
+  }
+
+  > .o-row-listing,
+  > .o-row-listing.o-blocks__block {
+    margin-top: 0;
+
+    > .m-listing--inline {
+      margin-top: 0;
+    }
+  }
+
+  > .o-blocks__block {
+    margin-top: 38px;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .m-title-bar {
+    margin-top: 50px;
+    margin-bottom: 76px;
+    padding-bottom: 21px;
+
+    &::before {
+      top: auto;
+      bottom: 0;
+    }
+
+    .title,
+    .title.f-module-title-2 {
+      display: block;
+      margin-top: 0;
+      font-family: $sans-serif-font--loaded;
+      font-weight: $text-weights-regular;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  .o-row-listing .m-listing--inline {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+
+    &+.m-listing--inline {
+      margin-top: 38px;
+    }
+
+    .m-listing__link {
+      flex-flow: column nowrap;
+      gap: $blocks-spacings-medium-small;
+
+      @include breakpoint('medium+') {
+        flex-flow: row nowrap;
+        gap: $blocks-spacings-large;
+      }
+    }
+
+    .m-listing__img {
+      width: 100%;
+      margin-top: 0;
+
+      @include breakpoint('medium+') {
+        flex: 1 1 auto;
+        width: auto;
+      }
+    }
+
+    .m-listing__meta {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 0;
+      width: auto;
+      margin-right: 0;
+
+      @include breakpoint('medium+') {
+        flex: 0 0 48.4375%;
+        width: 48.4375%;
+      }
+    }
+
+    .type {
+      display: block;
+      margin-top: 0;
+      color: $colors-scales-grey-darkest;
+      font-family: $sans-serif-font--loaded;
+      font-weight: $text-weights-regular;
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 1.82px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      @include untuck();
+      margin-top: 0;
+      color: $colors-scales-grey-darkest;
+      font-family: $serif-font--loaded;
+      font-weight: $text-weights-regular;
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .type + br + .title {
+      margin-top: 8px;
+    }
+
+    .intro {
+      @include untuck();
+      margin-top: 11px;
+      color: $colors-scales-grey-darkest;
+      font-weight: $text-weights-regular;
+
+      @include breakpoint('medium+') {
+        line-height: 1.4;
+      }
+    }
+  }
+
+  .m-date-listing.m-date-listing--block {
+    @include breakpoint('medium+') {
+      gap: 88px;
+    }
+
+    & + .m-date-listing.m-date-listing--block {
+      margin-top: 20px;
+    }
+
+    &::before {
+      background-color: $colors-scales-grey-darkest;
+    }
+
+    .day {
+      @include breakpoint('medium+') {
+        flex: 0 0 auto;
+        align-self: flex-start;
+        width: 96px;
+        height: 60px;
+        padding-top: 10px;
+        padding-bottom: 0;
+      }
+
+      &::after {
+        background-color: $colors-scales-grey-darkest;
+
+        @include breakpoint('medium+') {
+          left: 51px;
+          z-index: 0;
+        }
+      }
+    }
+
+    .day__date.f-numeral-date {
+      @include breakpoint('medium+') {
+        position: relative;
+        z-index: 1;
+        width: 41px;
+        margin-top: -15px;
+        font-family: $serif-font--loaded;
+        font-weight: $text-weights-regular;
+        font-size: 50px;
+        line-height: 1.3;
+        letter-spacing: -0.04em;
+        text-align: right;
+      }
+    }
+
+    .day__day,
+    .day__month {
+      @include breakpoint('medium+') {
+        position: absolute;
+        left: 62px;
+        width: max-content;
+        font-family: $sans-serif-font--loaded;
+        font-weight: $text-weights-regular;
+        font-size: 13px;
+        line-height: 16px;
+        letter-spacing: 1.82px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+    }
+
+    .day__day {
+      @include breakpoint('medium+') {
+        top: 20px;
+        bottom: auto;
+      }
+    }
+
+    .day__month {
+      @include breakpoint('medium+') {
+        top: 36px;
+        bottom: auto;
+        font-weight: $text-weights-medium;
+      }
+    }
+
+    .m-date-listing__listings {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .m-listing--row {
+      border-top: 0;
+      padding-top: $blocks-spacings-default;
+
+      @include breakpoint('small+') {
+        padding-top: 20px;
+      }
+
+      & + .m-listing--row {
+        margin-top: 20px;
+        border-top: 1px solid $colors-scales-grey-darkest;
+
+        @include breakpoint('medium+') {
+          padding-top: 19px;
+        }
+      }
+
+      .m-listing__link {
+        flex-flow: column nowrap;
+        gap: $blocks-spacings-medium-small;
+
+        @include breakpoint('medium+') {
+          flex-flow: row nowrap;
+          align-items: flex-start;
+          gap: $blocks-spacings-large;
+        }
+      }
+
+      .m-listing__img {
+        width: 100%;
+        margin-top: 0;
+
+        @include breakpoint('medium+') {
+          flex: 1 1 auto;
+          width: auto;
+        }
+      }
+
+      .m-listing__meta {
+        position: relative;
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        margin-left: 0;
+        margin-top: 0;
+        padding-top: 0;
+        padding-right: 0;
+
+        @include breakpoint('medium+') {
+          flex: 0 0 calc(48.4375% + 89.125px);
+          width: calc(48.4375% + 89.125px);
+        }
+
+        @include breakpoint('medium+') {
+          padding-right: 184px;
+        }
+
+        br {
+          display: none;
+        }
+
+        .type {
+          display: block;
+          margin-top: 0;
+          color: $colors-scales-grey-darkest;
+          font-family: $sans-serif-font--loaded;
+          font-weight: $text-weights-regular;
+          font-size: 13px;
+          line-height: 16px;
+          letter-spacing: 1.82px;
+          text-transform: uppercase;
+        }
+
+        .title {
+          @include untuck();
+          display: block;
+          margin-top: 18px;
+          color: $colors-scales-grey-darkest;
+          font-weight: $text-weights-regular;
+          font-size: 24px;
+          line-height: 32px;
+          letter-spacing: -0.12px;
+        }
+
+        .short-description {
+          @include untuck();
+          display: block;
+          margin-top: 11px;
+          color: $colors-scales-grey-darkest;
+          font-weight: $text-weights-regular;
+
+          @include breakpoint('medium+') {
+            font-size: 17px;
+            line-height: 1.4;
+          }
+        }
+
+        .m-listing__meta-bottom {
+          position: static;
+          width: auto;
+          margin-top: $blocks-spacings-default;
+
+          @include breakpoint('medium+') {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 148px;
+            margin-top: 0;
+          }
+
+          .date {
+            display: block;
+            margin-top: 0;
+            color: $colors-scales-grey-darkest;
+            font-family: $sans-serif-font--loaded;
+            font-weight: $text-weights-regular;
+            font-size: 13px;
+            line-height: 16px;
+            letter-spacing: 1.82px;
+            text-transform: uppercase;
+          }
+
+          .tag {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            margin-left: 0;
+            padding: 5px 0;
+            border: 0;
+            border-radius: 1px;
+            background-color: $colors-scales-grey-lightest;
+            color: $colors-scales-grey-darkest;
+            font-family: $sans-serif-font--loaded;
+            font-weight: $text-weights-medium;
+            font-size: 9px;
+            line-height: 16px;
+            letter-spacing: 0.9px;
+            text-align: center;
+            text-transform: uppercase;
+            white-space: nowrap;
+
+            &:hover,
+            &:focus {
+              background-color: $colors-scales-grey-lightest;
+              color: $colors-scales-grey-darkest;
+            }
+          }
+        }
+      }
+    }
+  }
+}
