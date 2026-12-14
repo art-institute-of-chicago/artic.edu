@@ -287,6 +287,9 @@
       font-weight: $text-weights-regular;
       line-height: $text-line-heights-tall;
     }
+    a {
+      text-decoration: underline;
+    }
   }
 
   // Spacing //
