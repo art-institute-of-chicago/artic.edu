@@ -174,4 +174,18 @@
       line-height: $text-line-heights-tall;
     }
   }
+
+  .o-tabbed-tombstone {
+    .o-tabbed-tombstone__panel-scroll,
+    .o-tabbed-tombstone__footer {
+      padding: unset;
+
+      @include breakpoint('large') {
+        width: colspan(28, large);
+      }
+      @include breakpoint('xlarge') {
+        width: colspan(28, xlarge);
+      }
+    }
+  }
 }
