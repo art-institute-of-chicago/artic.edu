@@ -706,3 +706,121 @@
     }
   }
 }
+
+.tipsy .o-blocks__block.m-list-block--tipsy-cards {
+  width: 100dvw;
+  margin-left: calc(50% - 50vw);
+  background-color: $colors-scales-blue-dark;
+  color: $colors-aliases-white;
+
+  padding-top: 50px;
+  padding-bottom: 50px;
+
+  .m-list-block__inner {
+    @extend %container;
+  }
+
+  .m-title-bar.m-list-block__heading {
+    margin-top: 0;
+
+    &::before {
+      content: none;
+      display: none;
+    }
+
+    .title.f-module-title-2 {
+      @include untuck;
+
+      & {
+        margin-top: 0;
+        color: $colors-aliases-white;
+        font-size: 21px;
+        font-weight: $text-weights-regular;
+        letter-spacing: 0.08em;
+        line-height: 28px;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .hr.m-list-block__divider {
+    margin-top: 20px;
+    margin-bottom: 0;
+    border-top-color: $colors-aliases-white;
+  }
+
+  .m-list-block__description {
+    @include untuck;
+
+    & {
+      margin-top: 20px;
+      color: $colors-aliases-white;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    p+p {
+      margin-top: 1em;
+    }
+  }
+
+  .m-list-block__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 38px;
+    row-gap: $blocks-spacings-extra-large;
+    margin: 0;
+    padding: 30px 0 0;
+    list-style: none;
+
+    @include breakpoint('small-') {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .m-list-block__card {
+    margin: 0;
+  }
+
+  .m-list-block__card-link {
+    display: block;
+    color: $colors-aliases-white;
+    text-decoration: none;
+  }
+
+  .m-list-block__card-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .m-list-block__card-title {
+    @include untuck;
+
+    & {
+      display: block;
+      margin-top: $blocks-spacings-medium-small;
+      color: $colors-aliases-white;
+      font-family: $serif-font--loaded;
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  .m-list-block__card-description {
+    @include untuck;
+
+    & {
+      margin-top: 11px;
+      color: $colors-aliases-white;
+      font-size: 17px;
+      line-height: 28px;
+    }
+
+    p+p {
+      margin-top: 1em;
+    }
+  }
+}
