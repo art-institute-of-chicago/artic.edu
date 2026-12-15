@@ -165,16 +165,9 @@
 
           .m-showcase-wrapper {
             .m-showcase-media {
-              background-image: url("/frontend/tipsy/tipsy-splat-left.svg"), url("/frontend/tipsy/tipsy-splat-right.svg");
-              background-origin: content-box, content-box;
-              background-repeat: no-repeat, no-repeat;
-              background-size: contain, contain;
-
               .m-showcase-image {
-                aspect-ratio: unset;
                 display: block;
-                margin: auto auto;
-                max-width: 75%;
+                max-width: 100%;
               }
             }
 
@@ -182,7 +175,6 @@
               gap: 0;
 
               .m-showcase-media {
-                background-position: top left $blocks-spacings-small, bottom right $blocks-spacings-small;
                 margin-top: $blocks-spacings-double;
 
                 .m-showcase-image {
@@ -215,16 +207,9 @@
             }
             @include breakpoint('large+') {
               .m-showcase-media {
-                background-position: top left $blocks-spacings-double, bottom right $blocks-spacings-double;
-
                 .m-showcase-image {
                   max-height: 450px;
                 }
-              }
-            }
-            @include breakpoint('xlarge') {
-              .m-showcase-media {
-                background-position: top left $blocks-spacings-largest, bottom right $blocks-spacings-largest;
               }
             }
           }
