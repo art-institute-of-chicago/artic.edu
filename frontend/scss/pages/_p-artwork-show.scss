@@ -172,6 +172,10 @@
       font-size: $text-sizes-medium;
       font-weight: $text-weights-regular;
       line-height: $text-line-heights-tall;
+
+      em {
+        font-family: $text-fonts-serif-loaded !important;
+      }
     }
   }
 
