@@ -20,13 +20,61 @@
         height: auto;
         object-fit: fill;
     }
+
+    .header-intro {
+      font-size: 36px;
+      margin-top: 50px;
+      color: $colors-scales-grey-100;
+    }
+
+    .header-description {
+      font-size: 28px;
+      line-height: 36px;
+      margin-bottom: 50px;
+    }
+
+    .faqs-section {
+      background-position: center 68%;
+      background-size: cover;
+      background-image: url("/frontend/tipsy/tipsy-splat-faqs.svg");
+      padding: 50px;
+    }
+
+    .faqs-heading {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      flex-direction: row;
+
+      .f-link {
+        color: $colors-scales-grey-90;
+      }
+    }
+
+    .o-accordion.faqs {
+      h3 {
+        padding: 20px 0 0 0;
+      }
+      border-bottom: 1px solid $colors-scales-grey-100;
+      padding-bottom: 20px;
+
+      .o-accordion__trigger {
+        background: transparent !important;
+
+        &.f-list-3 {
+          border-top: 1px solid $colors-scales-grey-100;
+        }
+      }
+    }
 }
 
 .tipsy-subnav {
     text-align: center !important;
     padding-bottom: 28px;
+    border-top: 1px solid $colors-scales-grey-100;
     border-bottom: 1px solid $colors-scales-grey-100;
-    margin-bottom: 40px;
+    margin-top: 50px;
+    margin-bottom: 50px;
     overflow-x: auto;
     overflow-y: hidden;
 
@@ -49,7 +97,7 @@
         color: $colors-scales-grey-90;
         font-family: $sans-serif-font--loaded;
         font-size: 17px;
-        font-weight: 300;
+        font-weight: 400;
         line-height: 28px;
         letter-spacing: 0.01em;
     }
