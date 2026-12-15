@@ -7,8 +7,13 @@
     />
 
     <x-twill::input
-        name='intro'
+        name='labels.landing_page_intro'
         label='Intro'
+    />
+
+    <x-twill::input
+        name='labels.landing_page_description'
+        label='Description'
     />
 
     <x-twill::medias
@@ -25,6 +30,12 @@
 @stop
 
 @section('fieldsets')
+    <x-twill::formFieldset title="Navigation Menu" id="nav-menu">
+        <x-twill::repeater
+            type="menu_items"
+        />
+    </x-twill::formFieldset>
+
     <x-twill::formFieldset title="Custom Content" id="custom_content">
         @php
             $blocks = BlockHelpers::getBlocksForEditor([
@@ -61,18 +72,18 @@
 
     <x-twill::formFieldset title="FAQs" id="faq">
         <x-twill::input
+            name='labels.tipsy_faqs_heading'
+            label='FAQs Heading'
+        />
+
+        <x-twill::input
             name='labels.tipsy_faqs_label'
-            label='More FAQs Label'
+            label="FAQs Link Label"
         />
 
         <x-twill::input
             name='labels.tipsy_faqs_link'
-            label='More FAQs Link'
-        />
-
-        <x-twill::input
-            name='labels.tipsy_faq_more_link'
-            label="More FAQs and guidelines link"
+            label='FAQs Link'
         />
 
         <x-twill::repeater

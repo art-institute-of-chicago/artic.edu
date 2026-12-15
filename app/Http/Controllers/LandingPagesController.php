@@ -180,6 +180,7 @@ class LandingPagesController extends FrontController
             'intro' => $item->intro,
             'landingPageType' => Str::slug($item->type),
             'seo' => $this->seo,
+            'variation' => $item->variation
         ];
 
         switch ($item->type_id) {
@@ -416,6 +417,12 @@ class LandingPagesController extends FrontController
                     ]),
                     'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
                         ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
+                    'intro' => $item->labels->get('landing_page_intro'),
+                    'description' => $item->labels->get('landing_page_description'),
+                    'faqs_heading' => $item->labels->get('tipsy_faqs_heading'),
+                    'faqs_link' => $item->labels->get('tipsy_faqs_link'),
+                    'faqs_link_label' => $item->labels->get('tipsy_faqs_label'),
+                    'faqs' => $item->faqs->all(),
                 ];
                 break;
 
