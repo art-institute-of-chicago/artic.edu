@@ -18,13 +18,22 @@ class SanitizeQueryParameters
         'q',
         'page',
         'nocache',
-        // Checking to see if these are used by marketing
+        // Marketing parameters
         'utm',
+        'utm_id',
         'utm_campaign',
         'utm_content',
         'utm_medium',
         'utm_source',
         'utm_term',
+        'dclid',
+        'gclid',
+        'gbraid',
+        'wbraid',
+        'gad_source',
+        'gad_campaignid',
+        'fbclid',
+        'ttclid',
     ];
 
     public function handle(Request $request, Closure $next): Response
