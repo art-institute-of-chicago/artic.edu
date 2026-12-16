@@ -86,12 +86,20 @@
     />
 </x-twill::formConnectedFields>
 
-<x-twill::input
-    name='title'
-    label='Title'
-    :maxlength='100'
-    :required='true'
-/>
+@if ($type === 'Tipsy')
+    <x-twill::wysiwyg
+        name='title'
+        label='Title'
+        :required='true'
+    />
+@else
+    <x-twill::input
+        name='title'
+        label='Title'
+        :maxlength='100'
+        :required='true'
+    />
+@endif
 
 <x-twill::wysiwyg
     name='body'
@@ -157,4 +165,23 @@
             :required='true'
         />
     </x-twill::formConnectedFields>
+</x-twill::formConnectedFields>
+
+<x-twill::formConnectedFields
+    field-name='theme'
+    field-values='tipsy'
+    :render-for-blocks='true'
+    :keep-alive='true'
+>
+    <x-twill::input
+        name='heading'
+        label='Heading'
+    />
+
+    <x-twill::wysiwyg
+        name='secondary_body'
+        label='Secondary text'
+        note='Rendered under the buttons'
+        :toolbar-options="[ 'italic', 'link' ]"
+    />
 </x-twill::formConnectedFields>
