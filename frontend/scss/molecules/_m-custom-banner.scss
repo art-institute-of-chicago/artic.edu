@@ -324,6 +324,49 @@
         }
     }
 
+    &.custom-banner-block--variation-disclaimer {
+        position: relative;
+        width: 100vw;
+        margin-top: 0;
+        margin-left: calc(50% - 50vw);
+        background-color: $colors-scales-teal-darkest;
+        overflow: hidden;
+
+        .custom-banner-disclaimer-spacer {
+            position: absolute;
+            inset: -200px -250px;
+            background: url('/frontend/tipsy/tipsy-prints.svg') no-repeat center left;
+            background-size: contain;
+        }
+
+        .custom-banner-disclaimer-bar {
+            position: relative;
+            padding: 50px 0;
+        }
+
+        .content-wrapper {
+            @extend %container;
+            padding-left: 200px;
+        }
+
+        .custom-banner-disclaimer {
+            color: $colors-aliases-white;
+
+            p {
+                margin: 0;
+            }
+
+            p + p {
+                margin-top: 1em;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+            }
+        }
+    }
+
     &.custom-banner-block--tipsy {
         width: 100vw;
         margin-left: calc(50% - 50vw);
