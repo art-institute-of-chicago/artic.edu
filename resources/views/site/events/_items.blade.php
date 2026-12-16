@@ -2,6 +2,9 @@
     @component('components.molecules._m-date-listing')
         @slot('date', $date)
         @slot('events', $events)
+        @if (isset($variation))
+            @slot('variation', $variation)
+        @endif
 
         @if ($date == \Carbon\Carbon::today()->format("Y-m-d"))
             @slot('ongoing', $ongoing)

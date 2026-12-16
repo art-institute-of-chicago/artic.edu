@@ -11,7 +11,9 @@
         $dateStart = $now;
     }
 
-    $events = (new EventRepository(new Event))->getEventsFiltered(
+    $repository = new EventRepository(new Event);
+
+    $events = $repository->getEventsFiltered(
         $dateStart,
         $dateEnd,
         null,
@@ -27,26 +29,22 @@
         }
     );
 
-    $items = $events->map(function($event) use ($block) {
-        $href = $event->occurrence_url;
-        $gtmEvent = UrlHelpers::lastUrlSegment($href);
-
-        return [
-            'title' => $event->title_display ?? $event->title,
-            'dateDisplay' => $event->present()->formattedBlockDate(),
-            'href' => $href,
-            'gtmAttributes' => 'data-gtm-event="' . $gtmEvent . '" data-gtm-event-category="mag-content-' . $block->position . '"',
-        ];
-    });
+    $eventsByDay = $repository->groupByDate($events);
 @endphp
 
-@if ($items && $items->count() > 0)
-    @component('components.molecules._m-listing----publication-happenings')
-        @slot('variation', 'm-listing--publication-happenings--events m-listing--magazine')
-        @slot('title', $block->input('title') ?? null)
-        @slot('btnText', 'See all events')
-        @slot('btnHref', route('events'))
-        @slot('items', $items)
-        @slot('gtmAttributes', 'data-gtm-event="events" data-gtm-event-category="mag-content-' . $block->position . '"')
+@if ($eventsByDay && $eventsByDay->count() > 0)
+    @if ($block->input('title'))
+        @component('components.molecules._m-title-bar')
+            {!! $block->input('title') !!}
+        @endcomponent
+    @endif
+    @component('components.organisms._o-row-listing')
+        @slot('id', 'eventsList')
+
+        @component('site.events._items')
+            @slot('eventsByDay', $eventsByDay)
+            @slot('ongoing', null)
+            @slot('variation', 'm-date-listing--block')
+        @endcomponent
     @endcomponent
 @endif
