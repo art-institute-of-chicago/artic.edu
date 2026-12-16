@@ -246,7 +246,15 @@ class LandingPage extends AbstractModel implements Sortable
             'default' => [
                 [
                     'name' => 'default',
-                    'ratio' => 1,
+                    'ratio' => null,
+                ],
+            ],
+        ],
+        'nav_image' => [
+            'default' => [
+                [
+                    'name' => 'default',
+                    'ratio' => 239 / 170,
                 ],
             ],
         ],

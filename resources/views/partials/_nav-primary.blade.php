@@ -1,7 +1,7 @@
 @php
   // TEMP_TIPSY_EXHIBITION: fills the featured template while the page is current
   $featuredExhibition = \App\Models\LandingPage::tipsyExhibition('current');
-  $featuredHero = $featuredExhibition?->imageFront('hero');
+  $featuredHero = $featuredExhibition?->imageFront('nav_image') ?? $featuredExhibition?->imageFront('hero');
   $featuredUrl = $featuredExhibition?->url;
 @endphp
 <nav
