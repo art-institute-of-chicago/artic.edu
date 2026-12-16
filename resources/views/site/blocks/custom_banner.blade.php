@@ -49,6 +49,7 @@
                     @slot('title', $body)
                 @endcomponent
             </div>
+            @if ($variation !== '50-50')
             <div class="button-wrapper">
                 @if($btnType == 'mobile_app')
                     <div class="banner-apps">
@@ -73,9 +74,10 @@
                     @endif
                 @endif
                 @if ($theme === 'tipsy' && $block->input('secondary_body'))
-                    <div class="custom-banner-secondary">{!! $block->input('secondary_body') !!}</div>
+                    <div class="custom-banner-secondary f-secondary">{!! $block->input('secondary_body') !!}</div>
                 @endif
             </div>
+            @endif
         </div>
     </div>
 </div>

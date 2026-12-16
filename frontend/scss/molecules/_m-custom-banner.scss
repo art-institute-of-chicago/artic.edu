@@ -323,6 +323,191 @@
             }
         }
     }
+
+    &.custom-banner-block--tipsy {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+
+        .custom-banner-heading {
+          position: absolute;
+          top: 20px;
+        }
+
+        .background-wrapper::before {
+            padding-top: 30px;
+            background: transparent;
+        }
+
+        .text-wrapper {
+            @extend %container;
+            align-items: stretch;
+            gap: 130px;
+            padding: 60px 0 30px;
+
+            @include breakpoint('medium-') {
+              gap: 50px;
+            }
+
+
+            @include breakpoint('small-') {
+              align-items: flex-start;
+            }
+        }
+
+        .custom-banner-text {
+            flex: 1 1 0;
+        }
+
+        .custom-banner-heading {
+            display: block;
+            margin: 0 0 20px;
+            color: $colors-scales-grey-darkest;
+            font-size: 13px;
+            line-height: 16px;
+            letter-spacing: 1.82px;
+        }
+
+        .custom-banner-title {
+            color: $colors-scales-grey-darkest !important;
+            font-size: 28px;
+            line-height: 36px;
+        }
+
+        .custom-banner-body {
+            margin-top: 20px;
+            margin-right: 0;
+            color: $colors-scales-grey-darkest !important;
+            font-family: $sans-serif-font--loaded;
+            font-size: 17px;
+            line-height: 1.4;
+            letter-spacing: 0;
+
+            p {
+                margin: 0;
+            }
+
+            p + p {
+                margin-top: 1em;
+            }
+        }
+
+        .button-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 24px;
+            width: 340px;
+            max-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 28px;
+            border: 0;
+            border-radius: 1px;
+            background-color: $colors-scales-blue-dark;
+            color: $colors-aliases-white;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            letter-spacing: 1.44px;
+            text-transform: uppercase;
+
+            &:hover,
+            &:focus:hover,
+            &:active:hover {
+                background-color: $colors-scales-blue-darkest;
+                color: $colors-aliases-white;
+            }
+        }
+
+        .custom-banner-secondary {
+            color: $colors-scales-grey-darkest;
+            font-size: 17px;
+            line-height: 1.4;
+
+            p {
+                margin: 0;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+            }
+        }
+
+        &.custom-banner-block--variation-50-50 {
+            .text-wrapper {
+                padding: 80px 0 50px;
+            }
+
+            .custom-banner-text {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-areas:
+                    "heading heading"
+                    "title body";
+                column-gap: 36px;
+                align-items: start;
+
+                @include breakpoint('medium-') {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-areas:
+                        "heading"
+                        "title"
+                        "body";
+                }
+            }
+
+            .custom-banner-heading {
+                top: 45px;
+                grid-area: heading;
+                margin: 0 0 12px;
+            }
+
+            .custom-banner-title {
+                grid-area: title;
+                color: $colors-scales-grey-90 !important;
+            }
+
+            .custom-banner-body {
+                padding: 0;
+                grid-area: body;
+                margin-top: 0;
+
+                &::before {
+                  padding: 0 !important;
+                }
+
+                @include breakpoint('medium-') {
+                    margin-top: 20px;
+                }
+            }
+        }
+
+        &:has(.background_color[style*="#384E90" i]) {
+            .custom-banner-heading,
+            .custom-banner-title,
+            .custom-banner-body,
+            .custom-banner-secondary {
+                color: $colors-aliases-white !important;
+            }
+
+            .btn {
+                background-color: $colors-scales-blue-lightest;
+                color: $colors-scales-grey-darkest;
+
+                &:hover,
+                &:focus:hover,
+                &:active:hover {
+                    background-color: $colors-aliases-white;
+                    color: $colors-scales-grey-darkest;
+                }
+            }
+        }
+    }
 }
 
 .p-magazineissue-latest,

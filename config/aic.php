@@ -63,6 +63,8 @@ return [
     'branding' => [
         'colors' => [
             'general' => [
+                '#F6BD1E',
+                '#384E90',
                 '#1E3F49',
                 '#282829',
             ],
