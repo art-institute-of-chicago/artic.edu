@@ -37,7 +37,7 @@
       background-position: center 68%;
       background-size: cover;
       background-image: url("/frontend/tipsy/tipsy-splat-faqs.svg");
-      padding: 50px;
+      padding: 50px 0;
     }
 
     .faqs-heading {
@@ -65,6 +65,10 @@
           border-top: 1px solid $colors-scales-grey-100;
         }
       }
+    }
+
+    .m-custom-banner-block {
+      margin-top: 0;
     }
 }
 

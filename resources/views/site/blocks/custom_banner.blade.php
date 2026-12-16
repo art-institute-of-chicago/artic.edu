@@ -73,7 +73,7 @@
                     @endif
                 @endif
                 @if ($theme === 'tipsy' && $block->input('secondary_body'))
-                    <div class="custom-banner-secondary">{!! $block->input('secondary_body') !!}</div>
+                    <div class="custom-banner-secondary f-secondary">{!! $block->input('secondary_body') !!}</div>
                 @endif
             </div>
         </div>
