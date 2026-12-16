@@ -415,6 +415,7 @@ class LandingPagesController extends FrontController
                         'hero' => $hero ? ImageHelpers::aic_convertFromImage($hero) : null,
                         'mobile_hero' => $mobileHero ? ImageHelpers::aic_convertFromImage($mobileHero) : null,
                     ]),
+                    'menuItems' => $item->menuItems,
                     'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
                         ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
                     'intro' => $item->labels->get('landing_page_intro'),
