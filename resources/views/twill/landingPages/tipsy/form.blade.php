@@ -38,6 +38,16 @@
         label='Hero image, mobile'
         note='Minimum image width 2000px'
     />
+
+    <x-twill::medias
+        name='listing_image'
+        label='Listing image'
+    />
+
+    <x-twill::medias
+        name='nav_image'
+        label='Navigation image'
+    />
 @stop
 
 @section('fieldsets')
