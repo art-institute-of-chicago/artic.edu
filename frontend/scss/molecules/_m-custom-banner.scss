@@ -438,6 +438,55 @@
             }
         }
 
+        &.custom-banner-block--variation-50-50 {
+            .text-wrapper {
+                padding: 80px 0 50px;
+            }
+
+            .custom-banner-text {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-areas:
+                    "heading heading"
+                    "title body";
+                column-gap: 36px;
+                align-items: start;
+
+                @include breakpoint('medium-') {
+                    grid-template-columns: minmax(0, 1fr);
+                    grid-template-areas:
+                        "heading"
+                        "title"
+                        "body";
+                }
+            }
+
+            .custom-banner-heading {
+                top: 45px;
+                grid-area: heading;
+                margin: 0 0 12px;
+            }
+
+            .custom-banner-title {
+                grid-area: title;
+                color: $colors-scales-grey-90 !important;
+            }
+
+            .custom-banner-body {
+                padding: 0;
+                grid-area: body;
+                margin-top: 0;
+
+                &::before {
+                  padding: 0 !important;
+                }
+
+                @include breakpoint('medium-') {
+                    margin-top: 20px;
+                }
+            }
+        }
+
         &:has(.background_color[style*="#384E90" i]) {
             .custom-banner-heading,
             .custom-banner-title,
