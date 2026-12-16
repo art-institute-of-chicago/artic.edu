@@ -86,6 +86,22 @@
     />
 </x-twill::formConnectedFields>
 
+<x-twill::select
+    name='variation'
+    label='Variation'
+    default='default'
+    :options="[
+        [
+            'value' => 'default',
+            'label' => 'Default',
+        ],
+        [
+            'value' => '50-50',
+            'label' => '50/50',
+        ],
+    ]"
+/>
+
 @if ($type === 'Tipsy')
     <x-twill::wysiwyg
         name='title'
@@ -107,63 +123,70 @@
     :required='true'
 />
 
-<x-twill::radios
-    name='button_type'
-    label='Variation'
-    default='mobile_app'
-    :inline='true'
-    :options="[
-        [
-            'value' => 'mobile_app',
-            'label' => 'Mobile App'
-        ],
-        [
-            'value' => 'custom',
-            'label' => 'Custom'
-        ]
-    ]"
-/>
-
 <x-twill::formConnectedFields
-    field-name='button_type'
-    field-values="custom"
+    field-name='variation'
+    :field-values="['default', 'cloud', '']"
     :render-for-blocks='true'
     :keep-alive='true'
 >
-
-    <x-twill::input
-        name='button_text'
-        label='Button Text'
-        :maxlength='100'
-        :required='true'
-    />
-
-    <x-twill::input
-        name='button_url'
-        label='Button URL'
-        :maxlength='100'
-        :required='true'
+    <x-twill::radios
+        name='button_type'
+        label='Button Type'
+        default='mobile_app'
+        :inline='true'
+        :options="[
+            [
+                'value' => 'mobile_app',
+                'label' => 'Mobile App'
+            ],
+            [
+                'value' => 'custom',
+                'label' => 'Custom'
+            ]
+        ]"
     />
 
     <x-twill::formConnectedFields
-        field-name='theme'
-        field-values='research-center'
+        field-name='button_type'
+        field-values="custom"
         :render-for-blocks='true'
         :keep-alive='true'
     >
+
         <x-twill::input
-            name='second_button_text'
-            label='Second Button Text'
+            name='button_text'
+            label='Button Text'
             :maxlength='100'
             :required='true'
         />
 
         <x-twill::input
-            name='second_button_url'
-            label='Second Button URL'
+            name='button_url'
+            label='Button URL'
             :maxlength='100'
             :required='true'
         />
+
+        <x-twill::formConnectedFields
+            field-name='theme'
+            field-values='research-center'
+            :render-for-blocks='true'
+            :keep-alive='true'
+        >
+            <x-twill::input
+                name='second_button_text'
+                label='Second Button Text'
+                :maxlength='100'
+                :required='true'
+            />
+
+            <x-twill::input
+                name='second_button_url'
+                label='Second Button URL'
+                :maxlength='100'
+                :required='true'
+            />
+        </x-twill::formConnectedFields>
     </x-twill::formConnectedFields>
 </x-twill::formConnectedFields>
 
@@ -178,10 +201,17 @@
         label='Heading'
     />
 
-    <x-twill::wysiwyg
-        name='secondary_body'
-        label='Secondary text'
-        note='Rendered under the buttons'
-        :toolbar-options="[ 'italic', 'link' ]"
-    />
+    <x-twill::formConnectedFields
+        field-name='variation'
+        :field-values="['default', 'cloud', '']"
+        :render-for-blocks='true'
+        :keep-alive='true'
+    >
+        <x-twill::wysiwyg
+            name='secondary_body'
+            label='Secondary text'
+            note='Rendered under the buttons'
+            :toolbar-options="[ 'italic', 'link' ]"
+        />
+    </x-twill::formConnectedFields>
 </x-twill::formConnectedFields>
