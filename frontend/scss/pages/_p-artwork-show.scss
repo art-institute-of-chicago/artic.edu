@@ -106,6 +106,7 @@
       color: $colors-scales-grey-81;
       display: block;
       font-size: $text-sizes-extra-large;
+      line-height: $text-line-heights-normal;
 
       &::before {
         content: none;
@@ -172,6 +173,24 @@
       font-size: $text-sizes-medium;
       font-weight: $text-weights-regular;
       line-height: $text-line-heights-tall;
+
+      em {
+        font-family: $text-fonts-serif-loaded !important;
+      }
+    }
+  }
+
+  .o-tabbed-tombstone {
+    .o-tabbed-tombstone__panel-scroll,
+    .o-tabbed-tombstone__footer {
+      padding: unset;
+
+      @include breakpoint('large') {
+        width: colspan(28, large);
+      }
+      @include breakpoint('xlarge') {
+        width: colspan(28, xlarge);
+      }
     }
   }
 }
