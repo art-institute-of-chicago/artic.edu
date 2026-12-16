@@ -86,6 +86,12 @@
         </div>
     </div>
 @else
+    @if ($heading)
+        @component('components.molecules._m-title-bar')
+            {!! $heading !!}
+        @endcomponent
+    @endif
+
     @component('components.organisms._o-row-listing')
         @slot('variation', 'o-blocks__block')
         @foreach ($items as $item)

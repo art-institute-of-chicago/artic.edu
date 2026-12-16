@@ -380,18 +380,21 @@
 
 .events-section {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  padding-bottom: 50px;
 
   &::before {
     content: '';
     position: absolute;
     top: auto;
-    bottom: 0;
-    left: 0;
+    bottom: -260px;
+    left: calc(50% - 210px);
     z-index: 0;
-    width: 100%;
-    aspect-ratio: 2045 / 2103;
-    background: url('/frontend/tipsy/tipsy-splat-events.svg') no-repeat center bottom / 100% auto;
+    width: 150vw;
+    aspect-ratio: 2084 / 2214;
+    background: url('/frontend/tipsy/tipsy-splat-events.svg')  no-repeat center 75%;
+    background-size: 100% auto;
+    transform: translateX(-50%);
     pointer-events: none;
   }
 
