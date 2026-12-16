@@ -25,6 +25,13 @@
 
 @include('twill.partials.theme', ['types' => [$type]])
 
+<x-twill::formConnectedFields
+    field-name='variation'
+    :field-values="['default', '50-50', 'cloud', '']"
+    :render-for-blocks='true'
+    :keep-alive='true'
+>
+
 <x-twill::radios
     name='background_type'
     label='Background Type'
@@ -73,6 +80,8 @@
 
 </x-twill::formConnectedFields>
 
+</x-twill::formConnectedFields>
+
 <x-twill::formConnectedFields
     field-name='theme'
     field-values='research-center'
@@ -99,8 +108,19 @@
             'value' => '50-50',
             'label' => '50/50',
         ],
+        [
+            'value' => 'disclaimer',
+            'label' => 'Disclaimer',
+        ],
     ]"
 />
+
+<x-twill::formConnectedFields
+    field-name='variation'
+    :field-values="['default', '50-50', 'cloud', '']"
+    :render-for-blocks='true'
+    :keep-alive='true'
+>
 
 @if ($type === 'Tipsy')
     <x-twill::wysiwyg
@@ -116,6 +136,8 @@
         :required='true'
     />
 @endif
+
+</x-twill::formConnectedFields>
 
 <x-twill::wysiwyg
     name='body'
@@ -196,17 +218,17 @@
     :render-for-blocks='true'
     :keep-alive='true'
 >
-    <x-twill::input
-        name='heading'
-        label='Heading'
-    />
-
     <x-twill::formConnectedFields
         field-name='variation'
         :field-values="['default', 'cloud', '']"
         :render-for-blocks='true'
         :keep-alive='true'
     >
+        <x-twill::input
+            name='heading'
+            label='Heading'
+        />
+
         <x-twill::wysiwyg
             name='secondary_body'
             label='Secondary text'
