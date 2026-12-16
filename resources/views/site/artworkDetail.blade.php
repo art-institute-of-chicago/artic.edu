@@ -247,6 +247,7 @@
         @slot('variation', 'list-rows')
         @slot('items', $exhibitionItems)
         @slot('total', $exhibitionTotal ?? null)
+        @slot('limit', 3)
         @slot('seeAllLabel', 'Art Institute exhibitions')
     @endcomponent
 @endif
