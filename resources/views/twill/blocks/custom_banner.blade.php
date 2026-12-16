@@ -215,17 +215,3 @@
         />
     </x-twill::formConnectedFields>
 </x-twill::formConnectedFields>
-
-<x-twill::formConnectedFields
-    field-name='theme'
-    field-values='tipsy'
-    :render-for-blocks='true'
-    :keep-alive='true'
->
-    <x-twill::wysiwyg
-        name='secondary_body'
-        label='Secondary text'
-        note='Rendered under the buttons'
-        :toolbar-options="[ 'italic', 'link' ]"
-    />
-</x-twill::formConnectedFields>
