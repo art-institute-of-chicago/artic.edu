@@ -34,10 +34,30 @@
     }
 
     .faqs-section {
-      background-position: center 68%;
-      background-size: cover;
-      background-image: url("/frontend/tipsy/tipsy-splat-faqs.svg");
+      position: relative;
       padding: 50px 0;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background-position: center 68%;
+        background-size: cover;
+        background-image: url("/frontend/tipsy/tipsy-splat-faqs.svg");
+      }
+
+      > * {
+        position: relative;
+      }
+    }
+
+    &.membership .faqs-section::before {
+      background-image: none;
+      background-color: #D4EBE9;
     }
 
     .faqs-heading {
