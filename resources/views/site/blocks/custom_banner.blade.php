@@ -11,6 +11,16 @@
     $variation = $block->input('variation');
 
 @endphp
+@if ($variation === 'disclaimer')
+<div class="m-custom-banner-block custom-banner-block--variation-disclaimer">
+    <div class="custom-banner-disclaimer-bar">
+        <div class="content-wrapper">
+            <div class="custom-banner-disclaimer-spacer"></div>
+            <div class="custom-banner-disclaimer f-secondary">{!! $block->input('body') !!}</div>
+        </div>
+    </div>
+</div>
+@else
 <div class="m-custom-banner-block {{ $theme ? 'custom-banner-block--'.$theme : '' }} {{ $variation ? 'custom-banner-block--variation-'.$variation : '' }}">
     <div class="content-wrapper">
         <div class="background-wrapper">
@@ -81,3 +91,4 @@
         </div>
     </div>
 </div>
+@endif

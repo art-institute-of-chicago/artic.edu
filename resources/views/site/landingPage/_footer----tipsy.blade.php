@@ -46,4 +46,8 @@
             @endforeach
         </div>
     </div>
+
+    @if ($item->blocks->contains('editor_name', 'disclaimer'))
+        <div class="o-landingpage__disclaimer">{!! $item->renderNamedBlocks('disclaimer') !!}</div>
+    @endif
 </div>
