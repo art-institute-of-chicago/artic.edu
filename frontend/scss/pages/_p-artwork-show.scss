@@ -167,15 +167,39 @@
       margin-left: colspan(15, xlarge);
     }
 
-    .o-blocks>p {
-      color: $colors-scales-grey-81;
-      font-family: $text-fonts-serif-loaded !important;
-      font-size: $text-sizes-medium;
-      font-weight: $text-weights-regular;
-      line-height: $text-line-heights-tall;
-
-      em {
+    .o-blocks {
+      &>p {
+        color: $colors-scales-grey-81;
         font-family: $text-fonts-serif-loaded !important;
+        font-size: $text-sizes-medium;
+        font-weight: $text-weights-regular;
+        line-height: $text-line-heights-tall;
+
+        em {
+          font-family: $text-fonts-serif-loaded !important;
+        }
+      }
+      @supports (container-type: scroll-state) {
+        --description-scroll-height: 33vh;
+        container: description-scroll / scroll-state;
+        max-height: var(--description-scroll-height);
+        overflow-y: scroll;
+
+        &::after {
+          --description-fade-height: 100px;
+          background-image: linear-gradient(to bottom, rgb(from $colors-aliases-white r g b / 0), $colors-aliases-white);
+          content: "";
+          height: var(--description-fade-height);
+          opacity: 0;
+          position: absolute;
+          top: calc(var(--description-scroll-height) - var(--description-fade-height));
+          transition: opacity 0.15s cubic-bezier(0.445, 0.05, 0.55, 0.95);
+          width: 100%;
+
+          @container description-scroll scroll-state(scrollable: bottom) {
+            opacity: 1;
+          }
+        }
       }
     }
   }
