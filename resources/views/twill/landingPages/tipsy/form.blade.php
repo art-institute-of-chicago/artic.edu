@@ -141,13 +141,13 @@
         />
     </x-twill::formFieldset>
 
-    <x-twill::formFieldset title="Disclaimer" id="disclaimer">
+    <x-twill::formFieldset title="Footer" id="footer">
         @php
-            $disclaimerBlocks = BlockHelpers::getBlocksForEditor(['custom_banner', 'newsletter_signup_inline']);
+            $footerBlocks = BlockHelpers::getBlocksForEditor(['custom_banner', 'newsletter_signup_inline']);
         @endphp
         <x-twill::block-editor
-            name='disclaimer'
-            :blocks='$disclaimerBlocks'
+            name='footer'
+            :blocks='$footerBlocks'
             withoutSeparator='true'
         />
     </x-twill::formFieldset>
