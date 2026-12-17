@@ -143,7 +143,7 @@
 
     <x-twill::formFieldset title="Disclaimer" id="disclaimer">
         @php
-            $disclaimerBlocks = BlockHelpers::getBlocksForEditor(['custom_banner']);
+            $disclaimerBlocks = BlockHelpers::getBlocksForEditor(['custom_banner', 'newsletter_signup_inline']);
         @endphp
         <x-twill::block-editor
             name='disclaimer'
