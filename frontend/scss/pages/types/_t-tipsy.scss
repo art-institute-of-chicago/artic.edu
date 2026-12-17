@@ -1,6 +1,10 @@
 .p-t-tipsy {
-    .m-aside-newsletter:not(.m-aside-newsletter--tipsy) {
-        display: none;
+    .m-aside-newsletter {
+        border-top: none;
+
+        &:not(.m-aside-newsletter--tipsy) {
+          display: none;
+        }
     }
 }
 
@@ -23,6 +27,7 @@
 
     .header-intro {
       font-size: 36px;
+      line-height: 1.4;
       margin-top: 50px;
       color: $colors-scales-grey-100;
     }
@@ -400,16 +405,16 @@
 
 .events-section {
   position: relative;
-  overflow: visible;
+  overflow-x: visible;
+  overflow-y: clip;
   padding-bottom: 50px;
 
   &::before {
     content: '';
     position: absolute;
-    top: auto;
-    bottom: -260px;
+    top: 100px;
     left: calc(50% - 210px);
-    z-index: 0;
+    z-index: -1;
     width: 150vw;
     aspect-ratio: 2084 / 2214;
     background: url('/frontend/tipsy/tipsy-splat-events.svg')  no-repeat center 75%;
@@ -783,6 +788,7 @@
 }
 
 .tipsy .o-blocks__block.m-list-block--tipsy-cards {
+  margin-top: 0 !important;
   width: 100dvw;
   margin-left: calc(50% - 50vw);
   background-color: $colors-scales-blue-dark;
