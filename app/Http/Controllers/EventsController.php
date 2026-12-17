@@ -127,10 +127,19 @@ class EventsController extends FrontController
         // @see https://ical.poerschke.nrw/docs/
         // 1. Create Event domain entities
         $vEvents = [];
-        $vTimezone = \Eluceo\iCal\Domain\Entity\TimeZone::createFromPhpDateTimeZone(new \DateTimeZone('America/Chicago'));
+        $earliestDate = null;
+        $latestDate = null;
 
         foreach ($event->all_dates as $dates) {
             if ($dates['date'] > Carbon::now()) {
+                if (!$earliestDate || $dates['date'] < $earliestDate) {
+                    $earliestDate = $dates['date'];
+                }
+                $endDate = $dates['date_end'] ?? $dates['date'];
+                if (!$latestDate || $endDate > $latestDate) {
+                    $latestDate = $endDate;
+                }
+
                 $vEvent = new \Eluceo\iCal\Domain\Entity\Event();
                 $vEvent->setSummary($event->title);
                 $vEvent->setOccurrence(
@@ -145,7 +154,11 @@ class EventsController extends FrontController
 
         // 2. Create Calendar domain entity
         $vCalendar = new \Eluceo\iCal\Domain\Entity\Calendar($vEvents);
-        $vCalendar->addTimeZone(\Eluceo\iCal\Domain\Entity\TimeZone::createFromPhpDateTimeZone(new \DateTimeZone('America/Chicago')));
+        $vCalendar->addTimeZone(\Eluceo\iCal\Domain\Entity\TimeZone::createFromPhpDateTimeZone(
+            new \DateTimeZone('America/Chicago'),
+            $earliestDate ?? Carbon::now(),
+            $latestDate ?? Carbon::now(),
+        ));
 
         // 3. Transform domain entity into an iCalendar component
         $componentFactory = new \Eluceo\iCal\Presentation\Factory\CalendarFactory();
