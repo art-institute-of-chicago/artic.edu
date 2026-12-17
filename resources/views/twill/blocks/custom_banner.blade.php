@@ -122,6 +122,25 @@
     :keep-alive='true'
 >
 
+<x-twill::formConnectedFields
+    field-name='theme'
+    field-values='tipsy'
+    :render-for-blocks='true'
+    :keep-alive='true'
+>
+    <x-twill::formConnectedFields
+        field-name='variation'
+        :field-values="['default', 'cloud', '50-50', '']"
+        :render-for-blocks='true'
+        :keep-alive='true'
+    >
+        <x-twill::input
+            name='heading'
+            label='Heading'
+        />
+    </x-twill::formConnectedFields>
+</x-twill::formConnectedFields>
+
 @if ($type === 'Tipsy')
     <x-twill::wysiwyg
         name='title'
@@ -224,11 +243,6 @@
         :render-for-blocks='true'
         :keep-alive='true'
     >
-        <x-twill::input
-            name='heading'
-            label='Heading'
-        />
-
         <x-twill::wysiwyg
             name='secondary_body'
             label='Secondary text'
