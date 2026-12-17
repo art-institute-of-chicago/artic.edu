@@ -546,6 +546,10 @@
         object-position: left top;
       }
     }
+
+    .m-media__img:has(.m-image-slider) {
+      width: auto;
+    }
   }
 
   .m-media--s.o-blocks__block {
