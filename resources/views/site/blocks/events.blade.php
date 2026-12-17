@@ -11,6 +11,9 @@
         $dateStart = $now;
     }
 
+    $blockable = $block->blockable;
+    $limit = ($blockable instanceof \App\Models\LandingPage && $blockable->type === \App\Models\LandingPage::TIPSY) ? 2 : 4;
+
     $repository = new EventRepository(new Event);
 
     $events = $repository->getEventsFiltered(
@@ -20,7 +23,7 @@
         $block->input('type'),
         $block->input('audience'),
         $block->input('program'),
-        4,
+        $limit,
         null,
         false,
         function (&$query) {
