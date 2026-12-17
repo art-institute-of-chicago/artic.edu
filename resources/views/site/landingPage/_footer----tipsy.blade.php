@@ -47,7 +47,7 @@
         </div>
     </div>
 
-    @if ($item->blocks->contains('editor_name', 'disclaimer'))
-        <div class="o-landingpage__disclaimer">{!! $item->renderNamedBlocks('disclaimer') !!}</div>
+    @if ($item->blocks->contains('editor_name', 'footer'))
+        <div class="o-landingpage__footer">{!! $item->renderNamedBlocks('footer') !!}</div>
     @endif
 </div>
