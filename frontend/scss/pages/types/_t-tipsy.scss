@@ -470,9 +470,9 @@
   }
 
   .m-title-bar {
-    margin-top: 50px;
-    margin-bottom: 76px;
-    padding-bottom: 21px;
+    margin-top: $blocks-spacings-triple;
+    margin-bottom: $blocks-spacings-extra-large;
+    padding-bottom: $blocks-spacings-medium-small;
 
     &::before {
       top: auto;
