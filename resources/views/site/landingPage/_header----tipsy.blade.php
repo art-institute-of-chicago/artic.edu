@@ -3,7 +3,9 @@
         @slot('headerMedia', $headerMedia)
     @endcomponent
 
-    <h2 class="f-module-title-2 header-intro">{{ $intro }}</h2>
+    @if($intro)
+        <h2 class="f-module-title-2 header-intro">{{ $intro }}</h2>
+    @endif
 
     <div class="{{$landingPageType}}-subnav">
         @if(isset($menuItems) && $menuItems->isNotEmpty())
