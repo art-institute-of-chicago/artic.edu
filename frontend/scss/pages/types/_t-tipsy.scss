@@ -8,6 +8,15 @@
         &:not(.m-aside-newsletter--tipsy) {
           display: none;
         }
+
+      &.m-aside-newsletter--tipsy {
+        .m-aside-newsletter__media img {
+          @include breakpoint('medium-') {
+            width: 60% !important;
+            margin: auto;
+          }
+        }
+      }
     }
 }
 
