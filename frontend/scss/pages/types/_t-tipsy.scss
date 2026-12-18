@@ -29,7 +29,10 @@
     }
 
     .header-intro {
-        display: none;
+        font-size: 36px;
+        line-height: 1.4;
+        margin-top: 50px;
+        color: $colors-scales-grey-100;
     }
 
     .header-description {
