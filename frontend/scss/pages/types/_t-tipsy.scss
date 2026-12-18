@@ -1,3 +1,5 @@
+@use "sass:map";
+
 .p-t-tipsy {
     .m-aside-newsletter {
         margin-top: 0 !important;
@@ -223,7 +225,7 @@
     width: 100dvw;
 
     @include breakpoint('small+') {
-      padding: $blocks-spacings-largest;
+      padding: $blocks-spacings-largest 0 $blocks-spacings-largest;
     }
 
     &.showcase--variation-visit,
@@ -260,12 +262,28 @@
     .m-showcase-wrapper {
       flex-wrap: wrap;
       gap: $blocks-spacings-large;
+      width: 100%;
 
       @include breakpoint('xsmall') {
         flex-direction: column;
         gap: $blocks-spacings-default;
         margin: $blocks-spacings-double;
         width: auto;
+      }
+      @include breakpoint('small') {
+        margin-right: map.get($outer-gutters, small);
+        margin-left: map.get($outer-gutters, small);
+        padding: 0;
+      }
+      @include breakpoint('medium') {
+        margin-right: map.get($outer-gutters, medium);
+        margin-left: map.get($outer-gutters, medium);
+        padding: 0;
+      }
+      @include breakpoint('large') {
+        margin-right: map.get($outer-gutters, large);
+        margin-left: map.get($outer-gutters, large);
+        padding: 0;
       }
     }
     .m-showcase-media, .m-showcase-block__text-wrapper {
