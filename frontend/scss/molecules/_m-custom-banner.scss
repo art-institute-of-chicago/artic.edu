@@ -373,7 +373,7 @@
 
         .custom-banner-heading {
           position: absolute;
-          top: 20px;
+          top: 50px;
         }
 
         .background-wrapper::before {
@@ -385,7 +385,7 @@
             @extend %container;
             align-items: stretch;
             gap: 130px;
-            padding: 60px 0 30px;
+            padding: 90px 0 50px;
 
             @include breakpoint('medium-') {
               gap: 50px;
