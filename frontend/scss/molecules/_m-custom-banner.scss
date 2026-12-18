@@ -390,11 +390,6 @@
             @include breakpoint('medium-') {
               gap: 50px;
             }
-
-
-            @include breakpoint('small-') {
-              align-items: flex-start;
-            }
         }
 
         .custom-banner-text {
@@ -440,9 +435,12 @@
             justify-content: space-between;
             align-items: stretch;
             gap: 24px;
-            width: 340px;
             max-width: 100%;
             flex-shrink: 0;
+
+            @include breakpoint ('large+') {
+                width: 340px;
+            }
         }
 
         .btn {
