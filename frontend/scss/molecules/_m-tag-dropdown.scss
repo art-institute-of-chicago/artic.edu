@@ -4,9 +4,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 120px;
+  margin-top: 125px;
   padding-bottom: 30px;
   padding-top: 30px;
+
+  @include breakpoint('small-') {
+    margin-top: 60px;
+  }
 
   &__heading {
     @include untuck();

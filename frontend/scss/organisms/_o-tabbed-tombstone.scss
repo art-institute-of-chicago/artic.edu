@@ -55,15 +55,15 @@
     // these at large+).
     &__tab-row {
         position: relative;
-        border-bottom: 1px solid var(--o-tabbed-tombstone-rule);
+        border-top: 1px solid var(--o-tabbed-tombstone-rule);
         margin-bottom: 30px;
     }
 
-    &__tab-row:first-child {
-        border-top: 1px solid var(--o-tabbed-tombstone-rule);
-    }
-
     @include breakpoint('small-') {
+        &:last-of-type {
+          border-bottom: 1px solid var(--o-tabbed-tombstone-rule);
+        }
+
         &__tab-row {
             margin-bottom: 0;
             border-bottom: 0;
@@ -202,7 +202,6 @@
     &__panel {
         position: relative;
         display: block;
-        border-bottom: 1px solid var(--o-tabbed-tombstone-rule);
     }
 
     &__panel[hidden] {
