@@ -2,10 +2,10 @@
     @component('components.molecules._m-media')
         @slot('item', $headerMedia)
         @slot('tag', 'span')
-        @slot('imageSettings', array(
+        @slot('imageSettings', array_merge(array(
             'srcset' => ImageHelpers::SRCSET_WIDTHS_LARGE,
             'sizes' => '100vw',
-        ))
+        ), $headerImageSettings ?? array()))
         @slot('variation', isset($variation) ? 'm-'.$variation.'-header' : 'm-landing-header')
     @endcomponent
 @else
