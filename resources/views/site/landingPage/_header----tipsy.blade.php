@@ -1,5 +1,11 @@
 <section class="tipsy">
-    @component('components.organisms._o-header-landing')
+    @component('components.organisms._o-header-landing', [
+        'headerImageSettings' => [
+            'srcset' => ImageHelpers::SRCSET_WIDTHS_XLARGE,
+            'sizes' => '100vw',
+            'auto' => 'format',
+        ],
+    ])
         @slot('headerMedia', $headerMedia)
     @endcomponent
 
