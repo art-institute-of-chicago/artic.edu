@@ -9,9 +9,9 @@ jobs:
               with:
                   php-version: 8.5
             - name: Install Node
-              uses: actions/setup-node@v3
+              uses: actions/setup-node@v4
               with:
-                  node-version: lts/iron
+                  node-version: lts/lithium
             - name: Checkout code
               uses: actions/checkout@v6
             - name: Install PHP dependencies
