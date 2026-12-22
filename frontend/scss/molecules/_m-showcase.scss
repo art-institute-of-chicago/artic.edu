@@ -14,6 +14,8 @@
         max-width: 1500px;
 
         @include breakpoint('small-') {
+            flex-direction: column;
+            flex-wrap: unset;
             padding: 0;
 
             .showcase-header {
@@ -21,8 +23,6 @@
             }
         }
         @include breakpoint('xsmall') {
-            flex-direction: column;
-
             .showcase-header {
                 flex-basis: fit-content;
             }
@@ -159,6 +159,69 @@
         .showcase-title {
             margin: 0px !important;
         }
+
+        &.showcase--variation-special-presentation {
+          background-color: $colors-scales-teal-dark !important;
+
+          .m-showcase-wrapper {
+            .m-showcase-media {
+              .m-showcase-image {
+                display: block;
+                max-width: 100%;
+              }
+            }
+
+            @include breakpoint('small-') {
+              gap: 0;
+
+              .m-showcase-media {
+                margin-top: $blocks-spacings-double;
+
+                .m-showcase-image {
+                  width: fit-content;
+                }
+              }
+              .m-showcase-block__text-wrapper {
+                margin: $blocks-spacings-double;
+                padding: 0;
+                width: unset;
+              }
+            }
+            @include breakpoint('medium+') {
+              .m-showcase-media {
+                margin: $blocks-spacings-double;
+
+                .m-showcase-image {
+                  width: fit-content;
+                }
+              }
+              .m-showcase-block__text-wrapper {
+                gap: $blocks-spacings-medium-small;
+
+                .showcase-title {
+                    &::before {
+                      display: none;
+                    }
+                  }
+              }
+            }
+            @include breakpoint('large+') {
+              .m-showcase-media {
+                .m-showcase-image {
+                  max-height: 450px;
+                }
+              }
+            }
+          }
+
+          .showcase-description,
+          .showcase-link,
+          .showcase-tag,
+          .showcase-title {
+            color: $colors-aliases-white;
+            margin: 0;
+          }
+        }
     }
 
     &.showcase--publications {
@@ -247,6 +310,9 @@
     }
 
     &.showcase--rlc {
+        margin-left: calc(50% - 50vw);
+        width: 100vw;
+
         .showcase-header {
             letter-spacing: 1.89px;
         }

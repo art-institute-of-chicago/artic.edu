@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Kalnoy\Nestedset\NodeTrait;
 
 class LandingPage extends AbstractModel implements Sortable
@@ -36,6 +37,8 @@ class LandingPage extends AbstractModel implements Sortable
 
     public const DEFAULT_TYPE = 'Default';
 
+    public const TIPSY = 'Tipsy';
+
     public const TYPES = [
         0 => 'RLC',
         1 => 'Home',
@@ -54,6 +57,7 @@ class LandingPage extends AbstractModel implements Sortable
        14 => 'Research Center',
        15 => 'Educator Resources',
        16 => 'Videos',
+       17 => 'Tipsy',
        99 => 'Default',
     ];
 
@@ -74,6 +78,7 @@ class LandingPage extends AbstractModel implements Sortable
         'meta_description',
         'search_tags',
         'header_variation',
+        'variation',
         'header_cta_button_link',
         'header_cta_button_label',
         'header_cta_title',
@@ -109,7 +114,7 @@ class LandingPage extends AbstractModel implements Sortable
             'default' => [
                 [
                     'name' => 'default',
-                    'ratio' => 16 / 9,
+                    'ratio' => null,
                 ],
             ],
             'square' => [
@@ -123,7 +128,7 @@ class LandingPage extends AbstractModel implements Sortable
             'default' => [
                 [
                     'name' => 'default',
-                    'ratio' => 1,
+                    'ratio' => null,
                 ],
             ],
         ],
@@ -241,7 +246,15 @@ class LandingPage extends AbstractModel implements Sortable
             'default' => [
                 [
                     'name' => 'default',
-                    'ratio' => 1,
+                    'ratio' => null,
+                ],
+            ],
+        ],
+        'nav_image' => [
+            'default' => [
+                [
+                    'name' => 'default',
+                    'ratio' => 239 / 170,
                 ],
             ],
         ],
@@ -285,6 +298,73 @@ class LandingPage extends AbstractModel implements Sortable
         }
 
         return $query->where('type_id', collect(LandingPage::TYPES)->search($type) ?? 99);
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: the configured Tipsy page, in its configured window.
+     */
+    public static function tipsyExhibition(string $placement): ?self
+    {
+        if (self::tipsyExhibitionWindow() !== $placement) {
+            return null;
+        }
+
+        $id = config('aic.tipsy_exhibition.id');
+
+        if (blank($id)) {
+            return null;
+        }
+
+        $page = static::query()
+            ->published()
+            ->type(self::TIPSY)
+            ->find($id);
+
+        // Its slug is what the listing links to, so a page without one is unusable
+        return filled($page?->getSlug()) ? $page : null;
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: the configured run dates, shown as the listing's dates.
+     */
+    public static function tipsyExhibitionDates(): array
+    {
+        if (!config('aic.tipsy_exhibition.enabled', false)) {
+            return [null, null];
+        }
+
+        $start = config('aic.tipsy_exhibition.start');
+        $end = config('aic.tipsy_exhibition.end');
+
+        if (blank($start) || blank($end)) {
+            return [null, null];
+        }
+
+        try {
+            return [Carbon::parse($start), Carbon::parse($end)];
+        } catch (\Exception) {
+            return [null, null];
+        }
+    }
+
+    /**
+     * TEMP_TIPSY_EXHIBITION: 'current', 'upcoming', or null when it is not standing in.
+     */
+    public static function tipsyExhibitionWindow(): ?string
+    {
+        [$start, $end] = self::tipsyExhibitionDates();
+
+        if (!$start || !$end) {
+            return null;
+        }
+
+        $now = Carbon::now();
+
+        if ($now->lt($start->startOfDay())) {
+            return 'upcoming';
+        }
+
+        return $now->lte($end->endOfDay()) ? 'current' : null;
     }
 
     public function artworks()

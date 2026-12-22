@@ -26,6 +26,11 @@ class ImageHelpers
     public const SRCSET_WIDTHS_LARGE = [112,200,400,600,800,843,1200,1686,3000];
 
     /**
+     * Srcset widths for full-bleed uncropped image displays.
+     */
+    public const SRCSET_WIDTHS_XLARGE = [112,200,400,600,800,843,1200,1686,3000,4500];
+
+    /**
      * Convert a YouTube Video or Playlist into an image array.
      */
     public static function youtubeItemAsArray(Video|Playlist $item)

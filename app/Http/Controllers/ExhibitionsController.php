@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Page;
 use App\Models\Api\Exhibition;
 use App\Models\Hour;
+use App\Models\LandingPage;
 use App\Repositories\Api\ExhibitionRepository;
 use App\Repositories\EventRepository;
 use App\Libraries\SchemaOrg\SchemaMapper;
@@ -39,8 +40,17 @@ class ExhibitionsController extends FrontController
 
         $page = Page::forType('Exhibitions and Events')->with('apiElements')->first();
 
-        $collection = $upcoming ? $page->present()->upcomingListedExhibitions()->skip(2) : $page->present()->currentListedExhibitions()->skip(2);
-        $featured = $upcoming ? $page->present()->upcomingListedExhibitions()->take(2) : $page->present()->currentListedExhibitions()->take(2);
+        $listed = $upcoming ? $page->present()->upcomingListedExhibitions() : $page->present()->currentListedExhibitions();
+
+        // TEMP_TIPSY_EXHIBITION: prepend the Tipsy page ahead of the API exhibitions
+        $tipsy = LandingPage::tipsyExhibition($upcoming ? 'upcoming' : 'current');
+
+        if ($tipsy) {
+            $listed->prepend($tipsy);
+        }
+
+        $featured = $listed->take(2);
+        $collection = $listed->skip(2);
 
         $events = $this->eventRepository->getEventsFiltered(Carbon::now(), null, null, null, null, null, 3, 1);
         $eventsByDay = $this->eventRepository->groupByDate($events);

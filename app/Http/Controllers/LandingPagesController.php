@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\BlockHelpers;
+use App\Helpers\ImageHelpers;
 use App\Models\Admission;
 use App\Models\CatalogCategory;
 use App\Models\DigitalPublication;
@@ -179,6 +180,7 @@ class LandingPagesController extends FrontController
             'intro' => $item->intro,
             'landingPageType' => Str::slug($item->type),
             'seo' => $this->seo,
+            'variation' => $item->variation
         ];
 
         switch ($item->type_id) {
@@ -401,6 +403,27 @@ class LandingPagesController extends FrontController
                 $viewData = [
                     'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
                         ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
+                ];
+                break;
+
+            case $types->search('Tipsy'):
+                $hero = $item->imageObject('hero', 'default');
+                $mobileHero = $item->imageObject('mobile_hero', 'default');
+                $viewData = [
+                    'contrastHeader' => false,
+                    'headerMedia' => array_merge($headerMedia, [
+                        'hero' => $hero ? ImageHelpers::aic_convertFromImage($hero) : null,
+                        'mobile_hero' => $mobileHero ? ImageHelpers::aic_convertFromImage($mobileHero) : null,
+                    ]),
+                    'menuItems' => $item->menuItems,
+                    'subnav' => collect(BlockHelpers::getHeadings($item->blocks))
+                        ->concat([['label' => 'FAQs', 'target' => '#faqs']]),
+                    'intro' => $item->labels->get('landing_page_intro'),
+                    'description' => $item->labels->get('landing_page_description'),
+                    'faqs_heading' => $item->labels->get('tipsy_faqs_heading'),
+                    'faqs_link' => $item->labels->get('tipsy_faqs_link'),
+                    'faqs_link_label' => $item->labels->get('tipsy_faqs_label'),
+                    'faqs' => $item->faqs->all(),
                 ];
                 break;
 
