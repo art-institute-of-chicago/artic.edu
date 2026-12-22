@@ -8,22 +8,25 @@ const videojsActivate = function() {
     videojs.registerPlugin('eventTracking', eventTracking);
   }
 
-  // @see https://stackoverflow.com/questions/39121463/videojs-5-plugin-add-button
   function _registerDownloadButton() {
     var vjsButtonComponent = videojs.getComponent('Button');
 
-    videojs.registerComponent('DownloadButton', videojs.extend(vjsButtonComponent, {
-      constructor: function () {
-        vjsButtonComponent.apply(this, arguments);
+    class DownloadButton extends vjsButtonComponent {
+      constructor(player, options) {
+        super(player, options);
         this.controlText('Download audio');
-      },
-      handleClick: function () {
+      }
+
+      handleClick() {
         window.open(this.player_.cache_.src);
-      },
-      buildCSSClass: function () {
+      }
+
+      buildCSSClass() {
         return 'vjs-control vjs-custom-button vjs-download-button';
-      },
-    }));
+      }
+    }
+
+    videojs.registerComponent('DownloadButton', DownloadButton);
   }
 
   function _findAncestor(el, cls) {
@@ -45,12 +48,13 @@ const videojsActivate = function() {
   function _registerTranscriptButton() {
     var vjsButtonComponent = videojs.getComponent('Button');
 
-    videojs.registerComponent('TranscriptButton', videojs.extend(vjsButtonComponent, {
-      constructor: function () {
-        vjsButtonComponent.apply(this, arguments);
+    class TranscriptButton extends vjsButtonComponent {
+      constructor(player, options) {
+        super(player, options);
         this.controlText('Toggle transcript');
-      },
-      handleClick: function () {
+      }
+
+      handleClick() {
         let listingElement = _findAncestor(this.player_.el_,'m-listing--sound');
         let buttonElement = listingElement.querySelector('.vjs-transcript-button');
         let target = listingElement.querySelector('.m-listing--sound__transcript');
@@ -74,11 +78,14 @@ const videojsActivate = function() {
         }
 
         target.addEventListener('transitionend', _unsetAfterAnimation, false);
-      },
-      buildCSSClass: function () {
+      }
+
+      buildCSSClass() {
         return 'vjs-control vjs-custom-button vjs-transcript-button';
-      },
-    }));
+      }
+    }
+
+    videojs.registerComponent('TranscriptButton', TranscriptButton);
   }
 
   function _activateAudioPlayers() {
