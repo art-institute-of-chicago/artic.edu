@@ -8,7 +8,9 @@ use App\Models\Exhibition;
 use App\Models\PrintedPublication;
 use App\Models\DigitalPublication;
 use App\Models\GenericPage;
+use App\Models\LandingPage;
 use App\Repositories\GenericPageRepository;
+use App\Repositories\LandingPageRepository;
 use Spatie\Sitemap\Sitemap;
 use Spatie\Sitemap\Tags\Url;
 use Symfony\Component\DomCrawler\Link;
@@ -51,6 +53,9 @@ class GenerateSitemap extends Command
         $this->info('Gathering generic pages...');
         $this->addGenericPages($sitemap);
 
+        $this->info('Gathering landing pages...');
+        $this->addLandingPages($sitemap);
+
         $this->info('Gathering exhibitions...');
         $this->addExhibitions($sitemap);
 
@@ -90,6 +95,37 @@ class GenerateSitemap extends Command
     private function addGenericPages(&$sitemap)
     {
         $repository = new GenericPageRepository(new GenericPage());
+
+        // Depth is included automatically alongside id
+        $pages = $repository->withDepth()->defaultOrder()->published();
+
+        foreach ($pages->cursor() as $page) {
+            if ($page->depth > 2) {
+                continue;
+            }
+
+            $url = $page->url;
+
+            if (Str::startsWith($url, 'http')) {
+                continue;
+            }
+
+            if (!Str::startsWith($url, '/')) {
+                $url = '/' . $url;
+            }
+
+            // Don't go through the routes on this one
+            $this->addUrl($sitemap, $url, 0.8, Url::CHANGE_FREQUENCY_WEEKLY, $page->updated_at);
+        }
+    }
+
+    /**
+     * Add all landing pages
+     * @see App\Http\Controllers\Twill\LandingPageController
+     */
+    private function addLandingPages(&$sitemap)
+    {
+        $repository = new LandingPageRepository(new LandingPage());
 
         // Depth is included automatically alongside id
         $pages = $repository->withDepth()->defaultOrder()->published();

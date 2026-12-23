@@ -9,6 +9,7 @@ use A17\Twill\Models\Behaviors\HasSlug;
 use A17\Twill\Models\Behaviors\Sortable;
 use App\Models\Behaviors\HasApiRelations;
 use App\Models\Behaviors\HasBlocks;
+use App\Models\Behaviors\HasPageTree;
 use App\Models\Behaviors\HasMedias;
 use App\Models\Behaviors\HasMediasEloquent;
 use App\Models\Behaviors\HasRelated;
@@ -34,6 +35,7 @@ class LandingPage extends AbstractModel implements Sortable
     use HasRelated;
     use HasBlocks;
     use NodeTrait;
+    use HasPageTree;
 
     public const DEFAULT_TYPE = 'Default';
 
@@ -70,6 +72,7 @@ class LandingPage extends AbstractModel implements Sortable
     protected $fillable = [
         'published',
         'position',
+        'parent_id',
         'type_id',
         'title',
         'intro',
@@ -268,7 +271,7 @@ class LandingPage extends AbstractModel implements Sortable
     public function type(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes): string => collect(self::TYPES)->get($attributes['type_id']),
+            get: fn ($value, $attributes): string => collect(self::TYPES)->get($attributes['type_id'] ?? null) ?? self::DEFAULT_TYPE,
         );
     }
 
@@ -557,6 +560,13 @@ class LandingPage extends AbstractModel implements Sortable
 
     public function getUrl($prefix = '')
     {
-        return $prefix . '/' . $this->slug;
+        $url = '';
+
+        foreach ($this->ancestors()->defaultOrder()->get() as $item) {
+            $url = $url . '/' . $item->slug;
+        }
+        $url = $url . '/' . $this->slug;
+
+        return $prefix . $url;
     }
 }

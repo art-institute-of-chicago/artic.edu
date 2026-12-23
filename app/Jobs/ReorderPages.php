@@ -8,13 +8,16 @@ class ReorderPages extends BaseJob
 {
     protected $nodesArray;
 
-    public function __construct($nodesArray)
+    protected $modelClass;
+
+    public function __construct($nodesArray, string $modelClass = GenericPage::class)
     {
         $this->nodesArray = $nodesArray;
+        $this->modelClass = $modelClass;
     }
 
     public function handle()
     {
-        GenericPage::saveTreeFromIds($this->nodesArray);
+        $this->modelClass::saveTreeFromIds($this->nodesArray);
     }
 }

@@ -13,6 +13,7 @@ class LandingPageController extends BaseController
 {
     protected function setUpController(): void
     {
+        $this->enableReorder();
         $this->setModuleName('landingPages') ;
         $this->setPreviewView('site.landingPageDetail');
     }
@@ -46,20 +47,68 @@ class LandingPageController extends BaseController
     {
         $types = collect(LandingPage::TYPES);
 
+        $pagesList = $this->repository->withDepth()->defaultOrder()->get()->filter(function ($page) {
+            return $page->depth < 3;
+        })->pluck('title', 'id');
+
+        $pagesList = $pagesList->prepend('None', '');
+
         return [
             'defaultType' => $types->search(LandingPage::DEFAULT_TYPE),
             'types' => $types->sort(),
+            'nested' => true,
+            'nestedDepth' => 10,
+            'pages' => $pagesList,
         ];
+    }
+
+    private function getParents($exceptPage = null)
+    {
+        return $this->repository->whereNotIn('id', is_null($exceptPage) ? [] : [$exceptPage])->withDepth()->defaultOrder()->orderBy('position')->get()->filter(function ($page) {
+            return $page->depth < 3;
+        })->values();
+    }
+
+    protected function transformIndexItems($items): \Illuminate\Support\Collection|\Illuminate\Pagination\LengthAwarePaginator
+    {
+        // If we're in the browser, don't transform the items
+        if (property_exists($items, 'path')) {
+            return $items;
+        }
+
+        return $items->toTree();
+    }
+
+    protected function indexItemData($item)
+    {
+        return $item->children ? [
+            'children' => $this->getIndexTableData($item->children),
+        ] : [];
     }
 
     protected function formData($request)
     {
         $types = collect(LandingPage::TYPES);
+        $itemId = request('landingPage') ?? request('id');
+        $item = $itemId ? $this->repository->getById($itemId) : null;
+        $ancestors = $item ? $item->ancestors()->defaultOrder()->get() : collect();
+
         $baseUrl = config('app.url') . '/';
+
+        foreach ($ancestors as $ancestor) {
+            $baseUrl = $baseUrl . $ancestor->slug . '/';
+        }
 
         return [
             'defaultType' => $types->search(LandingPage::DEFAULT_TYPE),
             'types' => $types->sort(),
+            'parents' => $this->getParents($item?->id)->map(function ($parent) {
+                return [
+                    'id' => $parent->id,
+                    'name' => $parent->title,
+                    'edit' => $this->getModuleRoute($parent->id, 'edit'),
+                ];
+            }),
             'baseUrl' => $baseUrl,
         ];
     }

@@ -36,16 +36,43 @@ class LandingPagesController extends FrontController
 
     public function slug($slug = null)
     {
-        $item = $this->landingPageRepository->published()->forSlug($slug)->firstOrFail();
-        return $this->show($item->id, $slug);
+        $path = trim((string) ($slug ?? 'home'), '/');
+        $segment = collect(explode('/', $path))->last() ?: 'home';
+
+        $item = $this->findPublishedByPath($path)
+            ?? $this->landingPageRepository->published()->forSlug($segment)->firstOrFail();
+
+        return $this->show($item->id, $path);
+    }
+
+    /**
+     * Resolve a published landing page from a full URL path, e.g. "about/visit".
+     * The last segment locates candidates; the full path must match exactly so
+     * nested and flat pages are not confused with one another.
+     */
+    public function findPublishedByPath(?string $path): ?LandingPage
+    {
+        $path = trim((string) $path, '/');
+
+        if ($path === '') {
+            return null;
+        }
+
+        $segment = collect(explode('/', $path))->last();
+
+        return $this->landingPageRepository->published()->forSlug($segment)->get()
+            ->first(function ($page) use ($path) {
+                return trim((string) $page->url, '/') === $path;
+            });
     }
 
     public function show($id, $slug = null)
     {
         $item = $this->landingPageRepository->published()->findOrFail((int) $id);
-        $canonicalPath = route('pages.slug', ['slug' => $item->getSlug()]);
         if (!$item->getSlug() || $item->getSlug() == 'home') {
             $canonicalPath = route('home');
+        } else {
+            $canonicalPath = route('pages.slug', ['slug' => trim((string) $item->url, '/')]);
         }
         if ($canonicalRedirect = $this->getCanonicalRedirect($canonicalPath)) {
             return $canonicalRedirect;
@@ -584,8 +611,23 @@ class LandingPagesController extends FrontController
             $slug = method_exists($m, 'getSlug') ? $m->getSlug() : null;
 
             if (is_string($slug) && $slug !== '' && $slug !== 'home') {
+                $path = $slug;
+
+                // Ancestor-aware URL for nested pages with a persisted row.
+                if (($m->exists ?? false) && method_exists($m, 'getUrl')) {
+                    try {
+                        $candidate = trim((string) $m->url, '/');
+
+                        if ($candidate !== '') {
+                            $path = $candidate;
+                        }
+                    } catch (\Throwable $e) {
+                        // Fall through to the slug-only path
+                    }
+                }
+
                 try {
-                    return route('pages.slug', ['slug' => $slug]);
+                    return route('pages.slug', ['slug' => $path]);
                 } catch (\Throwable $e) {
                     // Fall through to the home route
                 }

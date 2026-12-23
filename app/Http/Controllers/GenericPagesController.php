@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Repositories\GenericPageRepository;
 use App\Models\Hour;
-use App\Models\Slugs\LandingPageSlug;
 use App\Libraries\SchemaOrg\SchemaMapper;
 use Illuminate\Http\Request;
 
@@ -31,8 +30,7 @@ class GenericPagesController extends FrontController
             }
         }
 
-        $landingPageSlugs = LandingPageSlug::where('active', true)->whereNull('deleted_at')->get()->pluck('slug')->toArray() ?: ['home'];
-        if (in_array($slug, $landingPageSlugs)) {
+        if ($this->landingPageController->findPublishedByPath($slug)) {
             request()->merge(['LandingPageController' => LandingPagesController::class . '@show']);
             return $this->landingPageController->slug($slug);
         }
