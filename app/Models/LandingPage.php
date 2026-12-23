@@ -9,6 +9,7 @@ use A17\Twill\Models\Behaviors\HasSlug;
 use A17\Twill\Models\Behaviors\Sortable;
 use App\Models\Behaviors\HasApiRelations;
 use App\Models\Behaviors\HasBlocks;
+use App\Models\Behaviors\HasPageTree;
 use App\Models\Behaviors\HasMedias;
 use App\Models\Behaviors\HasMediasEloquent;
 use App\Models\Behaviors\HasRelated;
@@ -34,6 +35,7 @@ class LandingPage extends AbstractModel implements Sortable
     use HasRelated;
     use HasBlocks;
     use NodeTrait;
+    use HasPageTree;
 
     public const DEFAULT_TYPE = 'Default';
 
