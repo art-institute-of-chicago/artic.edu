@@ -559,6 +559,13 @@ class LandingPage extends AbstractModel implements Sortable
 
     public function getUrl($prefix = '')
     {
-        return $prefix . '/' . $this->slug;
+        $url = '';
+
+        foreach ($this->ancestors()->defaultOrder()->get() as $item) {
+            $url = $url . '/' . $item->slug;
+        }
+        $url = $url . '/' . $this->slug;
+
+        return $prefix . $url;
     }
 }
