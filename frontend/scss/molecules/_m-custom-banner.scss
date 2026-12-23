@@ -350,6 +350,8 @@
         }
 
         .custom-banner-disclaimer {
+            position: relative;
+            z-index: 1;
             color: $colors-aliases-white;
 
             p {
@@ -363,6 +365,20 @@
             a {
                 color: inherit;
                 text-decoration: underline;
+            }
+        }
+
+        @include breakpoint('small-') {
+            .custom-banner-disclaimer-bar {
+                padding: 32px 0;
+            }
+
+            .content-wrapper {
+                padding-left: 0;
+            }
+
+            .custom-banner-disclaimer-spacer {
+                display: none;
             }
         }
     }
