@@ -258,12 +258,60 @@ class Search extends BaseApiModel
 
     public function scopeByTechniques($query, $ids): ApiModelBuilderSearch
     {
-        return $this->scopeByListType($query, $ids, 'technique_titles.keyword');
+        return $this->scopeByListType($query, $ids, 'technique_titles.keyword', false, 'technique_ids');
     }
 
     public function scopeByThemes($query, $ids): ApiModelBuilderSearch
     {
-        return $this->scopeByListType($query, $ids, 'category_titles.keyword');
+        return $this->scopeByListType($query, $this->resolveThemeIds($ids), 'category_ids');
+    }
+
+    private function resolveThemeIds($ids)
+    {
+        $values = is_array($ids) ? $ids : explode(';', $ids);
+        $values = array_values(array_filter($values, fn ($value) => $value !== null && $value !== ''));
+
+        $idsToResolve = array_values(array_filter($values, fn ($value) => !preg_match('/^[A-Z]{2}-\d+$/i', $value)));
+
+        if (empty($idsToResolve)) {
+            return implode(';', $values);
+        }
+
+        $shoulds = [];
+        foreach ($idsToResolve as $value) {
+            $shoulds[] = ['term' => ['title.keyword' => $value]];
+        }
+
+        $params = [
+            'bool' => [
+                'should' => $shoulds,
+                'minimum_should_match' => 1,
+                'filter' => [
+                    ['term' => ['subtype' => 'theme']],
+                ],
+            ],
+        ];
+
+        try {
+            $terms = self::query()
+                ->resources(['category-terms'])
+                ->forceEndpoint('search')
+                ->rawSearch($params)
+                ->get();
+        } catch (\Throwable $e) {
+            return implode(';', $values);
+        }
+
+        $idByTitle = [];
+        foreach ($terms as $term) {
+            $idByTitle[$term->title] = $term->id;
+        }
+
+        $resolved = array_map(function ($value) use ($idByTitle) {
+            return $idByTitle[$value] ?? $value;
+        }, $values);
+
+        return implode(';', $resolved);
     }
 
     public function scopeByArtworkType($query, $ids): ApiModelBuilderSearch
@@ -392,7 +440,7 @@ class Search extends BaseApiModel
         return $query->rawSearch($params);
     }
 
-    public function scopeByListType($query, $ids, $parameter, $additive = false): ApiModelBuilderSearch
+    public function scopeByListType($query, $ids, $parameter, $additive = false, $alternativeParameter = null): ApiModelBuilderSearch
     {
         if (empty($ids)) {
             return $query;
@@ -402,11 +450,22 @@ class Search extends BaseApiModel
         $ids = is_array($ids) ? $ids : explode(';', $ids);
 
         foreach ($ids as $id) {
-            $elements[] = [
-                'term' => [
-                    $parameter => $id
-                ]
-            ];
+            if ($alternativeParameter) {
+                $elements[] = [
+                    'bool' => [
+                        'should' => [
+                            ['term' => [$parameter => $id]],
+                            ['term' => [$alternativeParameter => $id]],
+                        ],
+                    ],
+                ];
+            } else {
+                $elements[] = [
+                    'term' => [
+                        $parameter => $id
+                    ]
+                ];
+            }
         }
 
         if ($additive) {

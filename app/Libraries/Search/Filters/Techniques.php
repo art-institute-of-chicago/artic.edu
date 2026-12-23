@@ -18,7 +18,7 @@ class Techniques
 
         foreach ($input as $element) {
             $newInput = $input->forget($input->search($element))->filter();
-            $extraParams = $newInput->isEmpty() ? [] : [$this->parameter => join(',', $newInput->toArray())];
+            $extraParams = $newInput->isEmpty() ? [] : [$this->parameter => join(';', $newInput->toArray())];
             // Build the checkbox route using previously calculated inputs
             $route = route('collection', request()->except(['page', $this->parameter]) + $extraParams);
 
@@ -33,18 +33,12 @@ class Techniques
 
     public function findLabel($id)
     {
-        // The active value may be a plain title (not an id); return it as-is
-        // instead of performing a database call for a value that isn't findable.
-        if (!is_numeric($id)) {
-            return $id;
-        }
-
         try {
             $label = $this->entity::query()->find($id);
 
             return $label ? $label->title : $id;
         } catch (\Throwable $e) {
-            // The lookup failed; fall back to the original value.
+            // The value may be a plain title rather than an id.
             return $id;
         }
     }
