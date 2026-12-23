@@ -1,0 +1,30 @@
+.media-toggle-audio-video {
+  display: inline-block;
+  z-index: 20;
+}
+
+.media-toggle-audio-video.btn.btn--icon {
+  .icon--audio {
+    display: inline-block;
+  }
+
+  .icon--audio-off {
+    display: none;
+  }
+
+  &:not(.s-muted) {
+    .icon--audio {
+      display: none;
+    }
+
+    .icon--audio-off {
+      display: inline-block;
+    }
+  }
+}
+
+.media-toggle-audio-video {
+  transition-property: opacity;
+  transition-duration: .15s;
+  transition-timing-function: ease-in-out;
+}

@@ -149,6 +149,26 @@
 }
 
 .showcase--tipsy {
+  .m-media .media-play-pause-video {
+    right: auto;
+    left: 20px;
+
+    &.btn.btn--icon {
+      display: inline-block;
+    }
+  }
+
+  .m-media .media-toggle-audio-video {
+    color: $colors-scales-grey-0;
+  }
+
+  &.m-showcase-block,
+  &.m-showcase-multiple-block {
+    .m-showcase-wrapper .m-showcase-media video {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
   // Colors //
   &.showcase--variation-visit {
     background-color: $colors-scales-teal-lightest;

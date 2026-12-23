@@ -252,8 +252,15 @@
                 @endif
                 @slot('title', $media['fallbackImage']['alt'] ?? null)
             @endcomponent
-            @component('components.atoms._media-play-pause-video')
-            @endcomponent
+            @if (($item['audioControl'] ?? false) && $type === 'video')
+                @component('components.atoms._media-play-pause-video')
+                @endcomponent
+                @component('components.atoms._media-toggle-audio-video')
+                @endcomponent
+            @else
+                @component('components.atoms._media-play-pause-video')
+                @endcomponent
+            @endif
         @endif
         @if ($useContain && !($item['isArtwork'] ?? false) && ($size === 's' || $size === 'm' || $size === 'l'))
           <div class="m-media__contain--spacer" style="--aspect-ratio: {{ intval($item['media']['height'] ?? 10) / intval($item['media']['width'] ?? 16) * 100 }}%; padding-bottom: var(--aspect-ratio); width: 100%;"></div>
