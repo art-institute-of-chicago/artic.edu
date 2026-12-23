@@ -270,7 +270,7 @@ class LandingPage extends AbstractModel implements Sortable
     public function type(): Attribute
     {
         return Attribute::make(
-            get: fn ($value, $attributes): string => collect(self::TYPES)->get($attributes['type_id']),
+            get: fn ($value, $attributes): string => collect(self::TYPES)->get($attributes['type_id'] ?? null) ?? self::DEFAULT_TYPE,
         );
     }
 
