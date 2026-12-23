@@ -72,6 +72,7 @@ class LandingPage extends AbstractModel implements Sortable
     protected $fillable = [
         'published',
         'position',
+        'parent_id',
         'type_id',
         'title',
         'intro',
