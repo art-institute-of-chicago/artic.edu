@@ -8,9 +8,11 @@ use A17\Twill\Repositories\Behaviors\HandleFiles;
 use A17\Twill\Repositories\Behaviors\HandleMedias;
 use A17\Twill\Repositories\Behaviors\HandleRevisions;
 use A17\Twill\Repositories\Behaviors\HandleSlugs;
+use App\Jobs\ReorderPages;
 use App\Models\LandingPage;
 use App\Repositories\Behaviors\HandleApiRelations;
 use App\Repositories\Behaviors\HandleApiBlocks;
+use Illuminate\Support\Arr;
 
 class LandingPageRepository extends ModuleRepository
 {
@@ -65,6 +67,15 @@ class LandingPageRepository extends ModuleRepository
     public function __construct(LandingPage $model)
     {
         $this->model = $model;
+    }
+
+    public function setNewOrder(array $ids): void
+    {
+        if (is_array(Arr::first($ids))) {
+            ReorderPages::dispatch($ids, LandingPage::class);
+        } else {
+            parent::setNewOrder($ids);
+        }
     }
 
     public function afterSave(TwillModelContract $object, array $fields): void
