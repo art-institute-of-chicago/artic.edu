@@ -27,6 +27,7 @@
                         'media' => $media,
                         'loop' => true,
                         'loop_or_once' => 'loop',
+                        'audioControl' => $theme === 'tipsy',
                     ])
                 @endcomponent
                 <div class="m-showcase-block__text-wrapper">

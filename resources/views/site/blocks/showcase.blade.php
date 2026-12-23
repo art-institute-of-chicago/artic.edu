@@ -28,6 +28,7 @@
                     'media' => $media,
                     'loop' => true,
                     'loop_or_once' => 'loop',
+                    'audioControl' => $theme === 'tipsy',
                     'hideCaption' => true
                 ])
             @endcomponent
