@@ -63,6 +63,7 @@ class Exhibition extends AbstractModel
         'hero_caption',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'public_start_date',
         'public_end_date',
         'member_preview_start_date',
