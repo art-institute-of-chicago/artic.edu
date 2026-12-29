@@ -12,6 +12,7 @@ use App\Models\EventMeta;
 use App\Models\LandingPage;
 use App\Models\Playlist;
 use App\Models\Video;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * End-to-end smoke tests for the JSON-LD rendered on real pages.
@@ -141,6 +142,54 @@ class JsonLdRenderTest extends BaseTestCase
         $this->assertSame(['@id' => 'https://www.artic.edu/#organization'], $webPage['mainEntity'] ?? null);
     }
 
+    public function test_landing_page_custom_meta_json_ld_overrides_and_adds_entities(): void
+    {
+        $page = $this->createLandingPage(1, 'Home');
+        $page->meta_json_ld = json_encode([
+            [
+                '@type' => 'WebPage',
+                'name' => 'Custom Home Title',
+                'keywords' => 'custom, keywords',
+            ],
+            [
+                '@type' => 'Thing',
+                '@id' => 'https://www.artic.edu/#custom-thing',
+                'name' => 'Extra Custom Entity',
+            ],
+        ]);
+        $page->save();
+
+        $response = $this->get(route('home'));
+        $response->assertOk();
+
+        $graph = $this->jsonLdGraph($response->getContent());
+        $webPage = $this->graphEntity($graph, 'WebPage');
+
+        $this->assertSame('Custom Home Title', $webPage['name'] ?? null);
+        $this->assertSame('custom, keywords', $webPage['keywords'] ?? null);
+        $this->assertNotEmpty($webPage['url'] ?? null);
+
+        $thing = $this->graphEntity($graph, 'Thing');
+        $this->assertSame('Extra Custom Entity', $thing['name'] ?? null);
+    }
+
+    public function test_landing_page_invalid_custom_meta_json_ld_still_renders_standard_graph(): void
+    {
+        $page = $this->createLandingPage(1, 'Home');
+        $page->meta_json_ld = '{"@type": "WebPage", invalid';
+        $page->save();
+
+        $response = $this->get(route('home'));
+        $response->assertOk();
+
+        $graph = $this->jsonLdGraph($response->getContent());
+        $webPage = $this->graphEntity($graph, 'WebPage');
+
+        $this->assertSame('Home', $webPage['name'] ?? null);
+        $this->graphEntity($graph, 'Organization');
+        $this->graphEntity($graph, 'WebSite');
+    }
+
     /**
      * Create a minimal landing page record (with labels so the home/visit
      * templates render) for a given type_id.
@@ -207,6 +256,55 @@ class JsonLdRenderTest extends BaseTestCase
 
         $this->assertNotEmpty($eventEntity['startDate'] ?? null);
         $this->assertSame('https://schema.org/EventScheduled', $eventEntity['eventStatus'] ?? null);
+        $this->assertSame('en', $eventEntity['inLanguage'] ?? null);
+    }
+
+    /**
+     * The Event entity inLanguage must follow the event's Twill-controlled
+     * language field instead of the app locale. Each language runs in its own
+     * test case so the singleton JsonLdManager does not carry entities over
+     * from a previous request.
+     */
+    #[DataProvider('eventLanguageProvider')]
+    public function test_event_detail_graph_uses_event_language(string $language): void
+    {
+        $event = Event::factory()->create([
+            'is_ticketed' => false,
+            'is_sold_out' => false,
+            'language' => $language,
+        ]);
+        $event->eventMetas()->save(
+            EventMeta::factory()->make([
+                'event_id' => $event->id,
+                'date' => now()->addWeek(),
+                'date_end' => now()->addWeek()->addDay(),
+            ])
+        );
+        $event->save();
+
+        $this->addMockApiResponses([
+            $this->mockApiSearchResponse(),
+            $this->mockApiSearchResponse(),
+            $this->mockApiSearchResponse(),
+            $this->mockApiSearchResponse(),
+        ]);
+
+        $response = $this->get(route('events.show', $event));
+        $response->assertOk();
+
+        $graph = $this->jsonLdGraph($response->getContent());
+        $eventEntity = $this->graphEntity($graph, 'Event');
+
+        $this->assertSame($language, $eventEntity['inLanguage'] ?? null);
+    }
+
+    public static function eventLanguageProvider(): array
+    {
+        return [
+            'default english' => ['en'],
+            'spanish' => ['es'],
+            'american sign language' => ['ase'],
+        ];
     }
 
     /**
