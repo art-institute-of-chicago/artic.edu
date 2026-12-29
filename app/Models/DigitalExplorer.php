@@ -36,6 +36,7 @@ class DigitalExplorer extends AbstractModel
         'type',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'short_description',
         'listing_description',
         'is_unlisted',

@@ -54,6 +54,7 @@ class DigitalPublicationArticle extends AbstractModel implements Sortable
         'grouping_description',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
     ];
 
     public $slugAttributes = [

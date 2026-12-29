@@ -20,6 +20,7 @@ class Gallery extends AbstractModel
         'caption',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
     ];
 
     public $slugAttributes = [

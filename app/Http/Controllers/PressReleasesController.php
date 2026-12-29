@@ -172,6 +172,8 @@ class PressReleasesController extends BaseScopedController
             ['label' => $item->title, 'href' => '']
         ];
 
+        $this->addJsonLd($item);
+
         return view('site.genericPage.show', [
             'borderlessHeader' => !(empty($item->imageFront('banner'))),
             'subNav' => null,

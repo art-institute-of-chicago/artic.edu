@@ -55,6 +55,7 @@ class GenericPage extends AbstractModel implements Sortable
         'is_redirect_url_external',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'search_tags',
         'http_protected',
         'show_hours',

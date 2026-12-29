@@ -43,6 +43,7 @@ class Video extends AbstractModel
         'list_description',
         'meta_description',
         'meta_title',
+        'meta_json_ld',
         'privacy',
         'published',
         'search_tags',

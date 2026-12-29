@@ -314,48 +314,45 @@ class EventsController extends FrontController
                 fn ($rule) => method_exists($rule, 'getRuleType') && $rule->getRuleType() === 'recurrent'
             );
 
-        $eventDuration = static function ($m) use ($isRecurring): ?string {
-            // For recurring events the date_start/date_end window spans the
-            // whole series, so the per-occurrence duration must come from the
-            // time-of-day fields instead.
-            if (!$isRecurring($m)) {
-                $start = $m->date_start ?? null;
-                $end = $m->date_end ?? null;
-
-                if ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) {
-                    $interval = CarbonInterval::instance($start->diff($end));
-
-                    if ($interval->invert === 1) {
-                        return null;
-                    }
-
-                    return CarbonInterval::seconds((int) round($interval->totalSeconds))->cascade()->spec();
-                }
-            }
-
+        $eventDuration = static function ($m): ?string {
+            // Prefer the time-of-day fields: they describe a single occurrence,
+            // whereas date_start/date_end may span a whole recurring series or
+            // an include-date rule range.
             try {
                 $startTime = $m->start_time ?? null;
                 $endTime = $m->end_time ?? null;
             } catch (\Throwable $e) {
-                return null;
+                $startTime = null;
+                $endTime = null;
             }
 
-            if (!is_string($startTime) || !is_string($endTime) || $startTime === '' || $endTime === '') {
-                return null;
+            if (is_string($startTime) && is_string($endTime) && $startTime !== '' && $endTime !== '') {
+                try {
+                    $seconds = CarbonInterval::instance(new \DateInterval($endTime))->totalSeconds
+                        - CarbonInterval::instance(new \DateInterval($startTime))->totalSeconds;
+
+                    if ($seconds > 0) {
+                        return CarbonInterval::seconds((int) round($seconds))->cascade()->spec();
+                    }
+                } catch (\Throwable $e) {
+                    // Invalid time values; fall back to the date range below.
+                }
             }
 
-            try {
-                $seconds = CarbonInterval::instance(new \DateInterval($endTime))->totalSeconds
-                    - CarbonInterval::instance(new \DateInterval($startTime))->totalSeconds;
+            $start = $m->date_start ?? null;
+            $end = $m->date_end ?? null;
 
-                if ($seconds <= 0) {
+            if ($start instanceof \DateTimeInterface && $end instanceof \DateTimeInterface) {
+                $interval = CarbonInterval::instance($start->diff($end));
+
+                if ($interval->invert === 1) {
                     return null;
                 }
 
-                return CarbonInterval::seconds((int) round($seconds))->cascade()->spec();
-            } catch (\Throwable $e) {
-                return null;
+                return CarbonInterval::seconds((int) round($interval->totalSeconds))->cascade()->spec();
             }
+
+            return null;
         };
 
         // Recurring events carry DateRule records (RRULE-backed). Emit a
@@ -572,7 +569,7 @@ class EventsController extends FrontController
             parent::jsonLdDefinition($model),
             [
                 '@type' => 'Event',
-                'inLanguage' => SchemaMapper::inLanguage(),
+                'inLanguage' => static fn ($m) => is_string($m->language ?? null) && $m->language !== '' ? $m->language : 'en',
                 'description' => SchemaMapper::text('short_description', 'list_description'),
                 'startDate' => static fn ($m, $mapper) => $isRecurring($m) ? null : $mapper->toIso8601($m->date_start ?? null),
                 'endDate' => static fn ($m, $mapper) => $isRecurring($m) ? null : $mapper->toIso8601($m->date_end ?? null),

@@ -61,6 +61,7 @@ class Article extends AbstractModel implements Feedable
         'citations',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'publish_start_date',
         'publish_end_date',
         'is_unlisted',

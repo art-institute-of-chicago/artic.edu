@@ -54,7 +54,25 @@ class FrontController extends BaseController
      */
     protected function addJsonLd(mixed $model): void
     {
-        app(JsonLdManager::class)->addModelEntity($model, $this->jsonLdDefinition($model));
+        $manager = app(JsonLdManager::class);
+        $manager->addModelEntity($model, $this->jsonLdDefinition($model));
+
+        $customJsonLd = null;
+
+        if (is_object($model)) {
+            if ($model instanceof \Illuminate\Database\Eloquent\Model) {
+                $customJsonLd = $model->getAttribute('meta_json_ld');
+            } elseif (method_exists($model, 'getAugmentedModel')) {
+                $augmented = $model->getAugmentedModel();
+                $customJsonLd = is_object($augmented) ? $augmented->getAttribute('meta_json_ld') : null;
+            } elseif (isset($model->meta_json_ld)) {
+                $customJsonLd = $model->meta_json_ld;
+            }
+        }
+
+        if (is_string($customJsonLd) && trim($customJsonLd) !== '') {
+            $manager->addCustomJsonLd($customJsonLd);
+        }
     }
 
     protected function addBreadcrumbs(array $items): void

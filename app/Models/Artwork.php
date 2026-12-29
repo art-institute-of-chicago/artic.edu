@@ -30,6 +30,7 @@ class Artwork extends AbstractModel
         'datahub_id',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'default_manifest_url',
         'default_view',
         'artwork_website_url',

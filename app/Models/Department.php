@@ -26,6 +26,7 @@ class Department extends AbstractModel
         'caption',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'pinboard_title',
         'should_append_artworks',
         'max_artworks',

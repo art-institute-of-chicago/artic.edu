@@ -151,4 +151,6 @@
             withoutSeparator='true'
         />
     </x-twill::formFieldset>
+
+    @include('twill.partials.meta', ['showSearchTags' => true])
 @stop
