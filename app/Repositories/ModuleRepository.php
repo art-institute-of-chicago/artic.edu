@@ -7,12 +7,14 @@ use A17\Twill\Repositories\Behaviors\HandleRelatedBrowsers;
 use A17\Twill\Repositories\ModuleRepository as BaseModuleRepository;
 use App\Helpers\StringHelpers;
 use App\Repositories\Behaviors\HandleApiBrowsers;
+use App\Repositories\Behaviors\HandleMetaJsonLd;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 abstract class ModuleRepository extends BaseModuleRepository
 {
     use HandleRelatedBrowsers;
     use HandleApiBrowsers;
+    use HandleMetaJsonLd;
 
     /**
      * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
@@ -40,7 +42,7 @@ abstract class ModuleRepository extends BaseModuleRepository
             unset($fields[$fieldName]);
         }
 
-        return $fields;
+        return $this->getFormFieldsWithJsonLd($object, $fields);
     }
 
     /**
@@ -76,6 +78,8 @@ abstract class ModuleRepository extends BaseModuleRepository
                 unset($fields[(string) $key]);
             }
         }
+
+        $fields = $this->prepareFieldsBeforeSaveWithJsonLd($object, $fields);
 
         return parent::prepareFieldsBeforeSave($object, $fields);
     }

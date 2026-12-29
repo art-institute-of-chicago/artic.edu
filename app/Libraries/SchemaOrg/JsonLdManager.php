@@ -12,6 +12,13 @@ class JsonLdManager
     protected array $graphEntities = [];
 
     /**
+     * Page-level custom schema.org entities parsed from JSON-LD overrides.
+     *
+     * @var array<int, array<string, mixed>>
+     */
+    protected array $customEntities = [];
+
+    /**
      * Collect a BreadcrumbList entity for the page @graph.
      *
      * Each item is ['label' => string, 'url' => string|null] with the current
@@ -62,6 +69,46 @@ class JsonLdManager
     public function addEntity(array $entity): void
     {
         $this->graphEntities[] = $this->filterEmptyValues($entity);
+    }
+
+    /**
+     * Parse and collect custom JSON-LD entities. Blank or invalid JSON is ignored
+     * so custom metadata can never break page rendering.
+     */
+    public function addCustomJsonLd(?string $json): void
+    {
+        if (!is_string($json) || trim($json) === '') {
+            return;
+        }
+
+        try {
+            $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            logger()->warning('Invalid custom JSON-LD: ' . $e->getMessage());
+            return;
+        }
+
+        if (!is_array($decoded)) {
+            return;
+        }
+
+        if (isset($decoded['@graph']) && is_array($decoded['@graph'])) {
+            $items = $decoded['@graph'];
+        } elseif (array_is_list($decoded)) {
+            $items = $decoded;
+        } else {
+            $items = [$decoded];
+        }
+
+        foreach ($items as $item) {
+            if (!is_array($item) || $item === [] || array_is_list($item)) {
+                continue;
+            }
+
+            unset($item['@context']);
+
+            $this->customEntities[] = $item;
+        }
     }
 
     /**
@@ -127,14 +174,111 @@ class JsonLdManager
      */
     public function renderGraphScript(): string
     {
+        $graph = array_merge($this->globalEntities(), $this->graphEntities);
+
+        foreach ($this->customEntities as $customEntity) {
+            $graph = $this->mergeCustomEntity($graph, $customEntity);
+        }
+
         $payload = [
             '@context' => 'https://schema.org',
-            '@graph' => array_merge($this->globalEntities(), $this->graphEntities),
+            '@graph' => $graph,
         ];
 
-        $json = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        $json = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG);
 
         return '<script type="application/ld+json">' . $json . '</script>';
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $graph
+     * @param array<string, mixed>             $custom
+     * @return array<int, array<string, mixed>>
+     */
+    protected function mergeCustomEntity(array $graph, array $custom): array
+    {
+        $index = $this->findMatchingEntityIndex($graph, $custom);
+
+        if ($index === null) {
+            $graph[] = $custom;
+
+            return $graph;
+        }
+
+        $graph[$index] = $this->deepMerge($graph[$index], $custom);
+
+        return $graph;
+    }
+
+    /**
+     * @param array<int, array<string, mixed>> $graph
+     * @param array<string, mixed>             $custom
+     */
+    protected function findMatchingEntityIndex(array $graph, array $custom): ?int
+    {
+        $customId = $custom['@id'] ?? null;
+
+        if (is_string($customId) && $customId !== '') {
+            foreach ($graph as $index => $entity) {
+                if (($entity['@id'] ?? null) === $customId) {
+                    return $index;
+                }
+            }
+        }
+
+        $customTypes = $this->normalizeTypes($custom['@type'] ?? null);
+
+        if ($customTypes !== []) {
+            foreach ($graph as $index => $entity) {
+                $entityTypes = $this->normalizeTypes($entity['@type'] ?? null);
+
+                if (array_intersect($customTypes, $entityTypes) !== []) {
+                    return $index;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function normalizeTypes(mixed $type): array
+    {
+        if (is_string($type)) {
+            return $type === '' ? [] : [$type];
+        }
+
+        if (!is_array($type)) {
+            return [];
+        }
+
+        return array_values(array_filter($type, fn ($item) => is_string($item) && $item !== ''));
+    }
+
+    /**
+     * @param array<string, mixed> $base
+     * @param array<string, mixed> $override
+     * @return array<string, mixed>
+     */
+    protected function deepMerge(array $base, array $override): array
+    {
+        foreach ($override as $key => $value) {
+            if (
+                array_key_exists($key, $base)
+                && is_array($base[$key])
+                && is_array($value)
+                && !array_is_list($base[$key])
+                && !array_is_list($value)
+            ) {
+                $base[$key] = $this->deepMerge($base[$key], $value);
+            } else {
+                $base[$key] = $value;
+            }
+        }
+
+        return $base;
     }
 
     /**
