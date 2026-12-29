@@ -16,11 +16,26 @@ use App\Models\DigitalPublicationArticle;
 use App\Models\Api\Search;
 use App\Repositories\Behaviors\HandleApiBlocks;
 use App\Repositories\Behaviors\HandleAuthors;
+use App\Repositories\Behaviors\HandleMetaJsonLd;
 
 class DigitalPublicationArticleRepository extends ModuleRepository
 {
-    use HandleNesting, HandleSlugs, HandleMedias, HandleRevisions, HandleBlocks, HandleApiBlocks, HandleAuthors {
+    use HandleNesting, HandleSlugs, HandleMedias, HandleRevisions, HandleBlocks, HandleApiBlocks, HandleAuthors, HandleMetaJsonLd {
         HandleApiBlocks::getBlockBrowsers insteadof HandleBlocks;
+    }
+
+    public function getFormFields(TwillModelContract $object): array
+    {
+        $fields = parent::getFormFields($object);
+
+        return $this->getFormFieldsWithJsonLd($object, $fields);
+    }
+
+    public function prepareFieldsBeforeSave(TwillModelContract $object, array $fields): array
+    {
+        $fields = $this->prepareFieldsBeforeSaveWithJsonLd($object, $fields);
+
+        return parent::prepareFieldsBeforeSave($object, $fields);
     }
 
     public function __construct(DigitalPublicationArticle $model)
