@@ -31,7 +31,8 @@ class EducatorResource extends AbstractModel
         'public',
         'publish_start_date',
         'publish_end_date',
-        'has_media_content'
+        'has_media_content',
+        'meta_json_ld',
     ];
 
     public $translatedAttributes = [

@@ -37,6 +37,7 @@ class PressRelease extends AbstractModel
         'migrated_at',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'is_unlisted',
     ];
 

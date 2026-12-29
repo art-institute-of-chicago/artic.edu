@@ -40,6 +40,7 @@ class DigitalPublication extends AbstractModel
         'publish_end_date',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'is_dsc_stub',
         'is_unlisted',
         'sponsor_display',

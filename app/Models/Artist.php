@@ -29,6 +29,7 @@ class Artist extends AbstractModel
         'caption',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'short_name_display',
         'short_name_caption',
     ];

@@ -79,6 +79,7 @@ class LandingPage extends AbstractModel implements Sortable
         'listing_description',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
         'search_tags',
         'header_variation',
         'variation',

@@ -39,6 +39,7 @@ class PrintedPublication extends AbstractModel
         'migrated_at',
         'meta_title',
         'meta_description',
+        'meta_json_ld',
     ];
 
     public $slugAttributes = [
