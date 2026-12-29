@@ -511,6 +511,88 @@ class JsonLdManagerTest extends BaseTestCase
         $this->assertSame('PT3H', $entity['duration']);
     }
 
+    public function test_event_mapper_defaults_language_to_en_when_missing_or_empty(): void
+    {
+        $missing = $this->eventFixture();
+        $missing->offsetUnset('language');
+
+        $manager = new JsonLdManager();
+        $manager->addModelEntity($missing, $this->definitionFor($missing));
+        $entity = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Event');
+        $this->assertSame('en', $entity['inLanguage']);
+
+        foreach ([null, ''] as $language) {
+            $event = $this->eventFixture(['language' => $language]);
+
+            $manager = new JsonLdManager();
+            $manager->addModelEntity($event, $this->definitionFor($event));
+            $entity = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Event');
+
+            $this->assertSame('en', $entity['inLanguage']);
+        }
+    }
+
+    public function test_event_mapper_uses_event_language(): void
+    {
+        foreach (['es', 'ase'] as $language) {
+            $event = $this->eventFixture(['language' => $language]);
+
+            $manager = new JsonLdManager();
+            $manager->addModelEntity($event, $this->definitionFor($event));
+            $entity = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Event');
+
+            $this->assertSame($language, $entity['inLanguage']);
+        }
+    }
+
+    public function test_event_mapper_duration_prefers_start_and_end_time_over_series_date_range(): void
+    {
+        // Event 6071-style: the date window spans months of programming while
+        // start_time/end_time describe a single 45-minute tour occurrence.
+        $event = $this->eventFixture([
+            'date_start' => '2024-06-01 00:00:00',
+            'date_end' => '2024-08-31 23:59:59',
+            'start_time' => 'PT14H00M',
+            'end_time' => 'PT14H45M',
+        ]);
+
+        $event->setRelation('dateRules', collect([
+            (new DateRule())->forceFill(['type' => 1, 'start_date' => '2024-06-03']),
+            (new DateRule())->forceFill(['type' => 1, 'start_date' => '2024-06-10']),
+        ]));
+
+        $manager = new JsonLdManager();
+        $manager->addModelEntity($event, $this->definitionFor($event));
+        $entity = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Event');
+
+        $this->assertSame('PT45M', $entity['duration']);
+    }
+
+    public function test_event_mapper_duration_uses_time_fields_for_recurring_events(): void
+    {
+        $event = $this->eventFixture([
+            'start_time' => 'PT18H00M',
+            'end_time' => 'PT21H00M',
+        ]);
+
+        $rule = new DateRule();
+        $rule->forceFill([
+            'type' => 0,
+            'every' => 1,
+            'recurring_type' => 1,
+            'start_date' => '2024-06-03',
+            'end_date' => '2024-08-26',
+            'monday' => true,
+        ]);
+        $event->setRelation('dateRules', collect([$rule]));
+
+        $manager = new JsonLdManager();
+        $manager->addModelEntity($event, $this->definitionFor($event));
+        $entity = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Event');
+
+        $this->assertSame('PT3H', $entity['duration']);
+    }
+
     public function test_graph_contains_a_single_global_definition_per_id(): void
     {
         $manager = new JsonLdManager();
@@ -1179,6 +1261,198 @@ class JsonLdManagerTest extends BaseTestCase
         $this->assertSame(3, $breadcrumbs['itemListElement'][2]['position']);
         $this->assertSame('Starry Night', $breadcrumbs['itemListElement'][2]['name']);
         $this->assertArrayNotHasKey('item', $breadcrumbs['itemListElement'][2]);
+    }
+
+    public function test_custom_json_ld_overrides_global_entity_by_id(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(json_encode([
+            '@id' => SchemaMapper::ORGANIZATION_ID,
+            'name' => 'Custom Museum Name',
+            'sameAs' => ['https://example.com/custom'],
+        ]));
+
+        $graph = $this->extractGraph($manager->renderGraphScript());
+        $organization = $this->findEntity($graph, 'Museum');
+
+        $this->assertNotNull($organization);
+        $this->assertCount(2, $graph);
+        $this->assertSame('Custom Museum Name', $organization['name']);
+        $this->assertSame(['https://example.com/custom'], $organization['sameAs']);
+        $this->assertSame('1879', $organization['foundingDate']);
+        $this->assertSame(SchemaMapper::ORGANIZATION_ID, $organization['@id']);
+    }
+
+    public function test_custom_json_ld_merges_by_type_and_preserves_base_properties(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addEntity([
+            '@type' => 'WebPage',
+            '@id' => 'https://example.test/page',
+            'name' => 'Original Name',
+            'description' => 'Original Description',
+            'url' => 'https://example.test/page',
+        ]);
+
+        $manager->addCustomJsonLd(json_encode([
+            '@type' => 'WebPage',
+            'name' => 'Override page name',
+            'keywords' => 'add a new property',
+        ]));
+
+        $graph = $this->extractGraph($manager->renderGraphScript());
+        $webPage = $this->findEntity($graph, 'WebPage');
+
+        $this->assertNotNull($webPage);
+        $this->assertCount(3, $graph);
+        $this->assertSame('Override page name', $webPage['name']);
+        $this->assertSame('add a new property', $webPage['keywords']);
+        $this->assertSame('https://example.test/page', $webPage['url']);
+        $this->assertSame('Original Description', $webPage['description']);
+        $this->assertSame('https://example.test/page', $webPage['@id']);
+    }
+
+    public function test_custom_json_ld_accepts_array_of_objects_and_appends_unmatched_entities(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(json_encode([
+            ['@type' => 'Thing', 'name' => 'First'],
+            ['@type' => 'Person', 'name' => 'Second'],
+        ]));
+
+        $graph = $this->extractGraph($manager->renderGraphScript());
+
+        $this->assertCount(4, $graph);
+        $this->assertSame('First', $this->findEntity($graph, 'Thing')['name']);
+        $this->assertSame('Second', $this->findEntity($graph, 'Person')['name']);
+    }
+
+    public function test_custom_json_ld_accepts_graph_wrapper_and_strips_context(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                ['@type' => 'Thing', 'name' => 'From Graph'],
+            ],
+        ]));
+
+        $payload = $this->extractJson($manager->renderGraphScript());
+        $thing = $this->findEntity($payload['@graph'], 'Thing');
+
+        $this->assertSame('https://schema.org', $payload['@context']);
+        $this->assertNotNull($thing);
+        $this->assertSame('From Graph', $thing['name']);
+        $this->assertArrayNotHasKey('@context', $thing);
+    }
+
+    public function test_custom_json_ld_ignores_root_context_on_single_object(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Thing',
+            'name' => 'Single Object',
+        ]));
+
+        $thing = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Thing');
+
+        $this->assertNotNull($thing);
+        $this->assertSame('Single Object', $thing['name']);
+        $this->assertArrayNotHasKey('@context', $thing);
+    }
+
+    public function test_custom_json_ld_ignores_invalid_and_empty_input(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(null);
+        $manager->addCustomJsonLd('');
+        $manager->addCustomJsonLd('   ');
+        $manager->addCustomJsonLd('{not valid json');
+        $manager->addCustomJsonLd('"just a string"');
+        $manager->addCustomJsonLd('123');
+
+        $graph = $this->extractGraph($manager->renderGraphScript());
+
+        $this->assertCount(2, $graph);
+        $this->assertNotNull($this->findEntity($graph, 'Museum'));
+        $this->assertNotNull($this->findEntity($graph, 'WebSite'));
+    }
+
+    public function test_custom_json_ld_replaces_indexed_arrays(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addEntity([
+            '@type' => 'ItemList',
+            '@id' => 'https://example.test/list',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'One'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Two'],
+            ],
+        ]);
+
+        $manager->addCustomJsonLd(json_encode([
+            '@id' => 'https://example.test/list',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Replacement'],
+            ],
+        ]));
+
+        $itemList = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'ItemList');
+
+        $this->assertCount(1, $itemList['itemListElement']);
+        $this->assertSame('Replacement', $itemList['itemListElement'][0]['name']);
+    }
+
+    public function test_custom_json_ld_deep_merges_nested_associative_arrays(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addEntity([
+            '@type' => 'Article',
+            '@id' => 'https://example.test/article',
+            'author' => [
+                '@type' => 'Person',
+                'name' => 'Original Author',
+                'url' => 'https://example.test/author',
+            ],
+        ]);
+
+        $manager->addCustomJsonLd(json_encode([
+            '@id' => 'https://example.test/article',
+            'author' => ['name' => 'Updated Author'],
+        ]));
+
+        $article = $this->findEntity($this->extractGraph($manager->renderGraphScript()), 'Article');
+
+        $this->assertSame([
+            '@type' => 'Person',
+            'name' => 'Updated Author',
+            'url' => 'https://example.test/author',
+        ], $article['author']);
+    }
+
+    public function test_custom_json_ld_escapes_closing_script_tags(): void
+    {
+        $manager = new JsonLdManager();
+
+        $manager->addCustomJsonLd(json_encode([
+            '@type' => 'Thing',
+            'name' => '</script><script>alert(1)</script>',
+        ]));
+
+        $script = $manager->renderGraphScript();
+
+        $this->assertStringContainsString('\\u003C/script\\u003E', $script);
+        $this->assertStringNotContainsString('</script><script>', $script);
+        $this->assertSame(1, substr_count($script, '</script>'));
     }
 
     /**
