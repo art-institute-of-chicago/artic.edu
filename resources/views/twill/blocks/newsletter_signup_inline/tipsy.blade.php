@@ -15,10 +15,11 @@
         ]"
     />
 
-    <x-twill::input
+    <x-twill::wysiwyg
         name='subtitle'
         label='Subtitle'
         :maxlength='160'
+        :toolbar-options="[ 'bold', 'italic' ]"
         :translated='true'
     />
 
@@ -29,10 +30,11 @@
         :translated='true'
     />
 
-    <x-twill::input
+    <x-twill::wysiwyg
         name='disclaimer'
         label='Disclaimer'
         :maxlength='160'
+        :toolbar-options="[ 'bold', 'italic' ]"
         :translated='true'
     />
 
