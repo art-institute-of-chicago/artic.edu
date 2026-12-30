@@ -49,7 +49,6 @@ class Event extends AbstractModel
     protected $fillable = [
         'title',
         'title_display',
-        'language',
         'published',
         'event_type',
         'alt_types',
@@ -124,7 +123,6 @@ class Event extends AbstractModel
     ];
 
     public $attributes = [
-        'language' => 'en',
         'published' => false,
         'is_private' => false,
         'is_sales_button_hidden' => false,

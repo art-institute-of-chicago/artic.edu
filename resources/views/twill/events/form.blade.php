@@ -394,18 +394,6 @@
             :rows="$item->programs->count()"
             readonly='true'
         />
-
-        <x-twill::select
-            name='language'
-            label='Language'
-            note='Used for structured data.'
-            default='en'
-            :options="[
-                ['value' => 'en', 'label' => 'English'],
-                ['value' => 'es', 'label' => 'Spanish'],
-                ['value' => 'ase', 'label' => 'American Sign Language (ASL)'],
-            ]"
-        />
     </x-twill::formFieldset>
 
     @include('twill.partials.meta', ['showSearchTags' => true])

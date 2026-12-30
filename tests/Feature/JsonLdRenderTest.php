@@ -12,7 +12,6 @@ use App\Models\EventMeta;
 use App\Models\LandingPage;
 use App\Models\Playlist;
 use App\Models\Video;
-use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * End-to-end smoke tests for the JSON-LD rendered on real pages.
@@ -256,55 +255,6 @@ class JsonLdRenderTest extends BaseTestCase
 
         $this->assertNotEmpty($eventEntity['startDate'] ?? null);
         $this->assertSame('https://schema.org/EventScheduled', $eventEntity['eventStatus'] ?? null);
-        $this->assertSame('en', $eventEntity['inLanguage'] ?? null);
-    }
-
-    /**
-     * The Event entity inLanguage must follow the event's Twill-controlled
-     * language field instead of the app locale. Each language runs in its own
-     * test case so the singleton JsonLdManager does not carry entities over
-     * from a previous request.
-     */
-    #[DataProvider('eventLanguageProvider')]
-    public function test_event_detail_graph_uses_event_language(string $language): void
-    {
-        $event = Event::factory()->create([
-            'is_ticketed' => false,
-            'is_sold_out' => false,
-            'language' => $language,
-        ]);
-        $event->eventMetas()->save(
-            EventMeta::factory()->make([
-                'event_id' => $event->id,
-                'date' => now()->addWeek(),
-                'date_end' => now()->addWeek()->addDay(),
-            ])
-        );
-        $event->save();
-
-        $this->addMockApiResponses([
-            $this->mockApiSearchResponse(),
-            $this->mockApiSearchResponse(),
-            $this->mockApiSearchResponse(),
-            $this->mockApiSearchResponse(),
-        ]);
-
-        $response = $this->get(route('events.show', $event));
-        $response->assertOk();
-
-        $graph = $this->jsonLdGraph($response->getContent());
-        $eventEntity = $this->graphEntity($graph, 'Event');
-
-        $this->assertSame($language, $eventEntity['inLanguage'] ?? null);
-    }
-
-    public static function eventLanguageProvider(): array
-    {
-        return [
-            'default english' => ['en'],
-            'spanish' => ['es'],
-            'american sign language' => ['ase'],
-        ];
     }
 
     /**
