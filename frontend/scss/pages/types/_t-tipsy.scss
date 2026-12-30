@@ -196,12 +196,6 @@
       .showcase-title a,
       .showcase-description a {
         color: $colors-aliases-white;
-
-        &:hover,
-        &:focus,
-        &:active {
-          color: $colors-aliases-white;
-        }
       }
     }
   }
