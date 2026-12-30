@@ -192,6 +192,16 @@
       .showcase-link {
         color: $colors-aliases-white;
       }
+
+      .showcase-description a {
+        color: $colors-aliases-white;
+
+        &:hover,
+        &:focus,
+        &:active {
+          color: $colors-aliases-white;
+        }
+      }
     }
   }
   &.showcase--variation-shop {
