@@ -31,5 +31,5 @@
     label='Title'
     :maxlength='150'
     :required='true'
-    :toolbar-options="[ 'bold', 'italic', 'underline' ]"
+    :toolbar-options="[ 'bold', 'italic', 'underline', 'link' ]"
 />
